@@ -36,7 +36,7 @@ and mounts this folder read-only at `/workflows`.
 2. **SMTP** named `SMTP account` — host/port/user/password of your mail server (workflow 4 only).
 
 After import, open each HTTP Request / Send Email node and pick the credential (the JSON contains
-the placeholder ID `REPLACE_WITH_YOUR_CREDENTIAL_ID`).
+the placeholder IDs `REPLACE_WITH_API_KEY_CREDENTIAL_ID` and `REPLACE_WITH_SMTP_CREDENTIAL_ID`).
 
 ### Backend settings
 
@@ -61,6 +61,17 @@ the placeholder ID `REPLACE_WITH_YOUR_CREDENTIAL_ID`).
   every node reachable from it; no secrets or hard-coded hosts; in workflow 4 the Send Email node is
   unreachable if either the Wait node or the approval IF node is removed, and only on the IF's
   TRUE branch whose conditions are `approved` + `send_email_report` + approver ≠ requester.
-- n8n CLI import: see the *n8n import check* line in [BENCHMARKS.md](../BENCHMARKS.md) for the
-  result of importing these files with the real n8n CLI.
-- Not verified here: execution against a live SMTP server.
+- Live check against a real n8n (`live-check/run.sh`): imports the five files with the n8n CLI,
+  activates them, starts n8n with a local SMTP sink (`live-check/smtp_sink.py`, nothing leaves the
+  machine) and drives every workflow against a running backend in demo mode: valid/invalid
+  submission, analysis request, report from the app vs. unknown source, email request, resume
+  without approval, self-approval through the form, second-person approval, rejection.
+  Result on 2026-11-26 with n8n 1.123.102: **16 passed, 0 failed** — exactly one email was sent
+  (with the PDF attached), and only after a second person approved. See [BENCHMARKS.md](../BENCHMARKS.md).
+
+  ```bash
+  N8N_BIN=/path/to/n8n SMTP_PY=/path/to/python-with-aiosmtpd workflows/live-check/run.sh
+  ```
+- Not covered by CI: the live check needs n8n installed (~1 GB), so it is run manually.
+- Not verified: delivery through a real mail provider; the `docker compose` n8n image (1.80.0)
+  — the live check used n8n 1.123.102 from npm.

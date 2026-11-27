@@ -77,7 +77,7 @@ def test_no_secrets_or_hardcoded_hosts(name):
     for n in _load(name)["nodes"]:
         if n["type"] == "n8n-nodes-base.httpRequest" and "Resume" not in n["name"]:
             assert n["parameters"]["url"].startswith("={{ $env.AUDITOR_API_URL }}/api/")
-            assert n["credentials"]["httpHeaderAuth"]["id"] == "REPLACE_WITH_YOUR_CREDENTIAL_ID"
+            assert n["credentials"]["httpHeaderAuth"]["id"] == "REPLACE_WITH_API_KEY_CREDENTIAL_ID"
 
 
 def test_email_never_sends_without_human_approval():

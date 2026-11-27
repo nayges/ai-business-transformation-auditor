@@ -61,7 +61,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
           "name": "Auditor API key (X-API-Key)"
         }
       },
@@ -79,9 +79,18 @@
             {
               "id": "c0",
               "leftValue": "={{ $json.statusCode }}",
-              "rightValue": 201,
+              "rightValue": 202,
               "operator": {
                 "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.body.status }}",
+              "rightValue": "pending",
+              "operator": {
+                "type": "string",
                 "operation": "equals"
               }
             }
@@ -178,7 +187,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
           "name": "Auditor API key (X-API-Key)"
         }
       },
@@ -259,7 +268,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
           "name": "Auditor API key (X-API-Key)"
         }
       },
@@ -292,7 +301,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
           "name": "Auditor API key (X-API-Key)"
         }
       },
@@ -306,7 +315,8 @@
         "emailFormat": "text",
         "text": "=Hello,\n\nAttached is the AI business transformation audit for {{ $('Fetch report summary').item.json.body.company_name }}.\nThis report was approved by {{ $('Re-check approval in Auditor').item.json.body.decided_by }} before sending.\n\nAll figures are planning-grade estimates from a deterministic engine; see the Assumptions and limitations section.\n",
         "options": {
-          "attachments": "report"
+          "attachments": "report",
+          "appendAttribution": false
         }
       },
       "name": "Send email (only after approval)",
@@ -318,7 +328,7 @@
       ],
       "credentials": {
         "smtp": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "id": "REPLACE_WITH_SMTP_CREDENTIAL_ID",
           "name": "SMTP account"
         }
       },
@@ -460,16 +470,5 @@
   "meta": {
     "templateCredsSetupCompleted": false,
     "source": "ai-business-transformation-auditor"
-  },
-  "tags": [
-    {
-      "name": "auditor"
-    },
-    {
-      "name": "email"
-    },
-    {
-      "name": "human-in-the-loop"
-    }
-  ]
+  }
 }

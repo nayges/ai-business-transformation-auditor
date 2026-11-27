@@ -102,7 +102,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
           "name": "Auditor API key (X-API-Key)"
         }
       },
@@ -216,13 +216,5 @@
   "meta": {
     "templateCredsSetupCompleted": false,
     "source": "ai-business-transformation-auditor"
-  },
-  "tags": [
-    {
-      "name": "auditor"
-    },
-    {
-      "name": "reporting"
-    }
-  ]
+  }
 }
