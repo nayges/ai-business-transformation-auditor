@@ -56,4 +56,5 @@ Please **do not open a public issue**. Use GitHub's private vulnerability report
 Before the first push, the repository was scanned with regular expressions for common credential formats
 (OpenAI/GitHub/AWS/Slack/Google key patterns, private-key headers, `password=` assignments). Only
 documented placeholders and local test-only database passwords (`auditor_local_dev`, `auditor_ci_only`)
-were present. CI runs gitleaks on every push.
+were present. gitleaks 8.24.3 (`gitleaks detect --source . --redact`) was also run locally over the full
+history before publishing and reported "no leaks found". CI runs the same scan on every push.
