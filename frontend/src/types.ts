@@ -48,7 +48,10 @@ export interface Opportunity {
   value_score: number
   effort_score: number
   ai_narrative?: { problem_description: string; recommended_solution: string; recommended_tools: string[]; risks: string[]; model: string; label: string }
-  ai_suggested_estimates?: { implementation_cost: number | null; monthly_hours_saved: number | null; review_status: string; note: string }
+  ai_suggested_estimates?: {
+    implementation_cost: number | null; monthly_hours_saved: number | null; review_status: 'pending_review' | 'accepted' | 'rejected'
+    note: string; simulated?: boolean; reviewed_by?: string; reviewed_at?: string
+  }
 }
 
 export interface Portfolio {
@@ -115,7 +118,15 @@ export interface Analysis {
     before_after: { process: string; before_hours: number; after_hours: number }[]
     scenario_comparison: { scenario: string; annual_productivity_value: number; annual_cash_savings: number; implementation_cost: number; annual_net_benefit: number; payback_months: number | null }[]
   }
-  ai_status?: { used: boolean; reason?: string; model?: string }
+  ai_status?: { used: boolean; reason?: string; model?: string; simulated?: boolean }
+  assessment_summary?: {
+    company_name: string; industry: string; employees: number; revenue_range: string; departments: string[]; existing_systems: string[]
+    bottlenecks: string[]; technology_readiness: number; data_availability: number; compliance_requirements: string[]
+    handles_personal_data: boolean; default_hourly_cost: number; cash_realization_pct: number
+    processes: { name: string; department: string; category: string; monthly_volume: number; avg_minutes_per_transaction: number; hourly_cost: number | null; error_rate_pct: number | null }[]
+  }
+  tech_stack?: { tool: string; category: string; count: number; departments: string[]; opportunities: string[] }[]
+  assumptions?: string[]
 }
 
 export interface Meta {
@@ -125,6 +136,10 @@ export interface Meta {
   ai_model: string | null
   engine: string
   n8n_configured: boolean
+  config?: {
+    ai_provider: string; ai_base_url_host: string; ai_model_configured: string; ai_api_key_present: boolean; admin_api_key_present: boolean
+    auth_required: boolean; simulated_ai_available: boolean; n8n_webhook_host: string | null; rate_limit_per_minute: number; max_request_bytes: number
+  }
   departments: { value: string; label: string }[]
   process_categories: string[]
   revenue_ranges: string[]
@@ -149,6 +164,7 @@ export interface Approval {
   action: string
   status: string
   requested_by: string
+  recipient?: string | null
   decided_by: string | null
   note: string | null
   outcome: Record<string, unknown> | null

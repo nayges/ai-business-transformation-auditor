@@ -1,6 +1,6 @@
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from 'recharts'
-import { Section } from '../../components/ui'
-import type { Analysis } from '../../types'
+import { Section } from '../components/ui'
+import type { Analysis } from '../types'
 
 const LEVEL_COLOR = ['', 'bg-emerald-100 text-emerald-800', 'bg-lime-100 text-lime-800', 'bg-amber-100 text-amber-800', 'bg-orange-100 text-orange-800', 'bg-rose-100 text-rose-800']
 

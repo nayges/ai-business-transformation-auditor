@@ -120,4 +120,12 @@ def test_clean_text_truncates():
 
 
 def test_secret_not_exposed_in_meta(client):
-    assert "api_key" not in client.get("/api/meta").text.lower().replace("ai_enabled", "")
+    """/api/meta may say whether keys are present (Settings page) but never include a key value."""
+    import re
+
+    body = client.get("/api/meta").json()
+    flat = repr(body)
+    # the only key-related fields are booleans named *_key_present
+    assert set(re.findall(r"'(\w*api_key\w*)'", flat)) == {"ai_api_key_present", "admin_api_key_present"}
+    assert isinstance(body["config"]["ai_api_key_present"], bool)
+    assert isinstance(body["config"]["admin_api_key_present"], bool)

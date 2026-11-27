@@ -235,3 +235,20 @@ def test_email_action_requires_recipient_and_never_sends(client, minimal_assessm
     assert d["status"] == "approved" and d["outcome"]["dispatched"] is False
     assert client.get(f"/api/approvals/{req['id']}").json()["recipient"] == "cfo@example.com"
     assert client.get("/api/approvals/nope").status_code == 404
+
+
+def test_meta_config_status_never_reveals_secrets(client):
+    from app.config import get_settings
+    from pydantic import SecretStr
+
+    st = get_settings().model_copy(update={"ai_provider": "openai-compatible", "ai_api_key": SecretStr("sk-test-SECRET-123456"),
+                                           "ai_base_url": "https://user:pw@llm.example.com/v1", "n8n_webhook_url": "http://n8n:5678/webhook/x"})
+    client.app.dependency_overrides[get_settings] = lambda: st
+    r = client.get("/api/meta")
+    client.app.dependency_overrides.clear()
+    body = r.text
+    assert "SECRET" not in body and "pw@" not in body and "user:" not in body
+    cfg = r.json()["config"]
+    assert cfg["ai_api_key_present"] is True and cfg["admin_api_key_present"] is False
+    assert cfg["ai_base_url_host"] == "llm.example.com" and cfg["n8n_webhook_host"] == "n8n"
+    assert cfg["simulated_ai_available"] is True

@@ -1,7 +1,7 @@
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { Section } from '../../components/ui'
-import { compactMoney, money, months, num, pct } from '../../format'
-import type { Analysis } from '../../types'
+import { Section } from '../components/ui'
+import { compactMoney, money, months, num, pct } from '../format'
+import type { Analysis } from '../types'
 
 const ROWS: [string, string, (v: number | null) => string][] = [
   ['current_monthly_hours', 'Current manual hours / month', (v) => num(v, 0)],

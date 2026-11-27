@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { api, ApiError } from '../api'
 import { ErrorBox } from '../components/ui'
 import { label } from '../format'
-import type { Meta, ProcessForm } from '../types'
+import { useApp } from '../state'
+import type { ProcessForm } from '../types'
 
 const STEPS = ['Company', 'Organisation', 'Processes', 'Readiness & compliance', 'Review']
 
@@ -20,8 +21,9 @@ const REV_LABEL: Record<string, string> = { under_1m: '< $1M', '1m_10m': '$1M–
 
 const splitList = (s: string, sep = /[,\n]/) => s.split(sep).map((x) => x.trim()).filter(Boolean)
 
-export default function AssessmentWizard({ meta }: { meta: Meta | null }) {
+export default function AssessmentWizard() {
   const navigate = useNavigate()
+  const { meta, setActiveId, simulateAi } = useApp()
   const depts = meta?.departments ?? FALLBACK_DEPTS.map((d) => ({ value: d, label: label(d) }))
   const cats = meta?.process_categories ?? FALLBACK_CATS
   const revs = meta?.revenue_ranges ?? FALLBACK_REV
@@ -91,8 +93,9 @@ export default function AssessmentWizard({ meta }: { meta: Meta | null }) {
     }
     setSubmitting(true); setErrors([])
     try {
-      const r = await api.createAssessment(payload())
-      navigate(`/analyses/${r.analysis_id}`)
+      const r = await api.createAssessment(payload(), simulateAi && meta?.mode === 'demo')
+      setActiveId(r.analysis_id)
+      navigate('/')
     } catch (err) {
       const e = err as ApiError
       setErrors(e.errors?.length ? e.errors.map((x) => `${x.loc.slice(1).join(' › ')}: ${x.msg}`) : [e.message])
@@ -103,11 +106,8 @@ export default function AssessmentWizard({ meta }: { meta: Meta | null }) {
   const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Business assessment</h1>
-        <p className="text-sm text-slate-500">Inputs are validated on the client and again on the server. Avoid entering confidential or personal data.</p>
-      </div>
+    <div className="mx-auto max-w-4xl space-y-6" data-testid="assessment-wizard">
+      <p className="text-sm text-slate-500">Inputs are validated on the client and again on the server. Avoid entering confidential or personal data.</p>
       <ol className="flex flex-wrap gap-2" aria-label="Progress">
         {STEPS.map((s, i) => (
           <li key={s} className={`badge px-3 py-1 text-sm ${i === step ? 'bg-indigo-600 text-white' : i < step ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-500'}`}>{i + 1}. {s}</li>

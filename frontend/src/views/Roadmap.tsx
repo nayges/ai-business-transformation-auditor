@@ -1,5 +1,5 @@
-import { money } from '../../format'
-import type { Analysis } from '../../types'
+import { money } from '../format'
+import type { Analysis } from '../types'
 
 const COLORS = ['border-emerald-400', 'border-sky-400', 'border-indigo-400', 'border-violet-400', 'border-slate-400']
 

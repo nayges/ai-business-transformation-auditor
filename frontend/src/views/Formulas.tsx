@@ -13,10 +13,9 @@ const formulas = [
   ['First-year ROI', '(annual_net_benefit − implementation_cost) ÷ implementation_cost × 100; n/a if cost = 0'],
 ]
 
-export default function Methodology() {
+export default function Formulas() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Methodology</h1>
       <Section title="Deterministic financial formulas" subtitle="Every dashboard figure is produced by these formulas from stored assessment data.">
         <table className="w-full text-sm"><tbody className="divide-y divide-slate-100">
           {formulas.map(([k, f]) => <tr key={k}><td className="w-64 py-2 font-medium">{k}</td><td className="py-2 font-mono text-xs text-slate-700">{f}</td></tr>)}

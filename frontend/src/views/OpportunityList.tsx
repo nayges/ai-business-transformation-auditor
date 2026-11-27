@@ -1,15 +1,15 @@
 import { useState } from 'react'
-import { money, months, num, riskColor } from '../../format'
-import type { Analysis } from '../../types'
+import { money, months, num, riskColor } from '../format'
+import type { Analysis } from '../types'
 
-export default function Opportunities({ data }: { data: Analysis }) {
+export default function OpportunityList({ data }: { data: Analysis }) {
   const [open, setOpen] = useState<string | null>(data.opportunities[0]?.id ?? null)
   const [dept, setDept] = useState('all')
   const depts = Array.from(new Set(data.opportunities.map((o) => o.department_label)))
   const list = data.opportunities.filter((o) => dept === 'all' || o.department_label === dept)
   return (
     <div className="space-y-4" data-testid="opportunities">
-      <div className="flex items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
         <label htmlFor="dept-filter">Department</label>
         <select id="dept-filter" className="input w-56" value={dept} onChange={(e) => setDept(e.target.value)}>
           <option value="all">All departments</option>
@@ -23,8 +23,8 @@ export default function Opportunities({ data }: { data: Analysis }) {
         return (
           <div key={o.id} className="card" data-testid="opportunity-card">
             <button className="flex w-full flex-wrap items-center gap-3 text-left" onClick={() => setOpen(isOpen ? null : o.id)} aria-expanded={isOpen}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white">{idx + 1}</span>
-              <div className="flex-1">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white">{idx + 1}</span>
+              <div className="min-w-0 flex-1 basis-48">
                 <div className="font-semibold">{o.process_name}</div>
                 <div className="text-xs text-slate-500">{o.department_label} · {o.quadrant}</div>
               </div>
@@ -42,7 +42,7 @@ export default function Opportunities({ data }: { data: Analysis }) {
                   <div><h4 className="font-medium text-slate-900">Risks & limitations</h4><ul className="list-disc pl-5 text-slate-600">{o.risks_and_limitations.map((r) => <li key={r}>{r}</li>)}</ul></div>
                   <div><h4 className="font-medium text-slate-900">Human oversight</h4><p className="text-slate-600">{o.human_oversight}</p></div>
                   {o.ai_narrative && <div className="rounded-lg border border-violet-200 bg-violet-50 p-3"><h4 className="font-medium text-violet-900">{o.ai_narrative.label} ({o.ai_narrative.model})</h4><p className="text-violet-900">{o.ai_narrative.recommended_solution}</p></div>}
-                  {o.ai_suggested_estimates && <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">AI-suggested estimates ({o.ai_suggested_estimates.review_status}): cost {money(o.ai_suggested_estimates.implementation_cost)}, hours {num(o.ai_suggested_estimates.monthly_hours_saved)} — {o.ai_suggested_estimates.note}</div>}
+                  {o.ai_suggested_estimates && <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">AI-suggested estimates — status <strong>{o.ai_suggested_estimates.review_status.replace('_', ' ')}</strong>: cost {money(o.ai_suggested_estimates.implementation_cost)}, hours saved {num(o.ai_suggested_estimates.monthly_hours_saved, 1)}/month. Review them in the panel above. {o.ai_suggested_estimates.note}</div>}
                 </div>
                 <div className="space-y-3">
                   <table className="w-full text-sm">

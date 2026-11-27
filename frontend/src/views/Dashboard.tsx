@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts'
-import { Kpi, Section } from '../../components/ui'
-import { compactMoney, money, months, num, pct } from '../../format'
-import type { Analysis } from '../../types'
+import { Kpi, Section } from '../components/ui'
+import { compactMoney, money, months, num, pct } from '../format'
+import type { Analysis } from '../types'
 
 const RISK_COLORS: Record<string, string> = { Low: '#10b981', Medium: '#f59e0b', High: '#f43f5e' }
 
@@ -10,14 +10,16 @@ export default function Dashboard({ data }: { data: Analysis }) {
   const d = data.dashboard
   return (
     <div className="space-y-6" data-testid="dashboard">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5">
         <Kpi testId="kpi-readiness" label="Automation readiness" value={`${k.automation_readiness_score}/100`} hint={`${data.readiness.band} readiness`} />
-        <Kpi testId="kpi-processes" label="Processes analysed" value={k.total_processes_analyzed} hint={`${k.opportunities_identified} opportunities · ${k.financially_justified_opportunities} financially justified`} />
+        <Kpi testId="kpi-processes" label="Processes analysed" value={k.total_processes_analyzed} hint={`${data.dashboard.department_potential.length} departments covered`} />
+        <Kpi testId="kpi-opportunities" label="Automation opportunities" value={k.opportunities_identified} hint={`${k.financially_justified_opportunities} financially justified (expected scenario)`} />
         <Kpi testId="kpi-value" label="Annual productivity value" value={money(k.annual_productivity_value)} hint={`Capacity value · ${num(k.annual_hours_released)} h/yr (~${num(k.fte_equivalent, 1)} FTE)`} />
         <Kpi testId="kpi-cash" label="Estimated cash savings / yr" value={money(k.annual_cash_savings)} hint="Portion of capacity expected to become real savings" />
         <Kpi testId="kpi-impl" label="Implementation cost" value={money(k.implementation_cost)} hint="One-off, expected scenario" />
         <Kpi testId="kpi-net" label="Annual net benefit" value={money(k.annual_net_benefit)} hint="Productivity value − operating costs" />
-        <Kpi testId="kpi-payback" label="Payback period" value={months(k.payback_months)} hint={`First-year ROI ${pct(k.roi_pct)}`} />
+        <Kpi testId="kpi-payback" label="Payback period" value={months(k.payback_months)} hint="Implementation cost ÷ monthly net benefit" />
+        <Kpi testId="kpi-roi" label="First-year ROI" value={pct(k.roi_pct)} hint={`Three-year ROI ${pct(data.portfolio.expected?.three_year_roi_pct)}`} />
         <Kpi testId="kpi-gov" label="Governance risk" value={String(data.dashboard.kpis.overall_governance_risk)} hint="Across nine risk dimensions" />
       </div>
 
