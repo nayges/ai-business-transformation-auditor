@@ -19,6 +19,17 @@ const nav = [
   { to: '/methodology', label: 'Methodology' },
 ]
 
+function ApiKeyBar() {
+  const [key, setKey] = useState(sessionStorage.getItem('auditor_api_key') ?? '')
+  return (
+    <div className="flex items-center justify-center gap-2 border-b border-slate-200 bg-slate-100 px-6 py-2 text-sm">
+      <label htmlFor="api-key">API key (production mode, stored for this browser session only)</label>
+      <input id="api-key" type="password" className="input w-64" value={key} onChange={(e) => setKey(e.target.value)} />
+      <button className="btn-secondary px-3 py-1" onClick={() => { sessionStorage.setItem('auditor_api_key', key); window.location.reload() }}>Save</button>
+    </div>
+  )
+}
+
 export default function App() {
   const [meta, setMeta] = useState<Meta | null>(null)
   const [metaError, setMetaError] = useState('')
@@ -50,6 +61,7 @@ export default function App() {
           {meta.ai_enabled ? ` plus AI narrative (${meta.ai_model})` : ' (no AI model or API key used)'}. Demo companies are fictional; all figures are calculated estimates, not measured outcomes.
         </div>
       )}
+      {meta?.mode === 'production' && <ApiKeyBar />}
       {metaError && <div className="bg-rose-50 px-6 py-2 text-center text-sm text-rose-800">API unavailable: {metaError}</div>}
       <main className="mx-auto max-w-7xl px-6 py-8">
         <Routes>
