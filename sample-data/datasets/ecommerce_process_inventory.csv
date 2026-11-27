@@ -1,0 +1,7 @@
+process,department,category,avg_monthly_volume,avg_minutes_per_transaction,hourly_cost_usd,error_rate_pct,systems_involved,description
+Order status & returns support,customer_service,customer_inquiry,9206,4,26,2,Gorgias; Shopify Plus; ShipStation,Agents answer where-is-my-order and return eligibility questions via chat and email.
+Product description writing,marketing,content_creation,308,35,38,0,Shopify Plus,Copywriters write descriptions and SEO metadata for new SKUs.
+Payout reconciliation,finance,reconciliation,1766,3,45,2,Shopify Plus; NetSuite,"Finance matches payment processor payouts, fees and refunds to orders in NetSuite."
+Wholesale lead routing,sales,lead_management,160,10,40,0,HubSpot,Wholesale enquiries are reviewed and assigned to account managers by hand.
+Inventory sync & stock alerts,operations,data_entry,620,6,30,6,Shopify Plus; NetSuite; Slack,Ops staff update stock levels from supplier spreadsheets and notify the team.
+Weekly marketing performance report,marketing,reporting,4,240,42,1,Klaviyo; HubSpot; Shopify Plus,Marketing analyst compiles campaign and channel performance every Monday.

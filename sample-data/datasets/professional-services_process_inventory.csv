@@ -1,0 +1,9 @@
+process,department,category,avg_monthly_volume,avg_minutes_per_transaction,hourly_cost_usd,error_rate_pct,systems_involved,description
+Client onboarding & KYC checks,operations,onboarding,36,180,70,4,Karbon; DocuSign; SharePoint,"Collecting ID, engagement letters and conflict checks for new clients."
+Timesheet-to-invoice billing,finance,reconciliation,627,12,55,3,Karbon; Xero; Microsoft 365,Billing team reconciles timesheets with engagement budgets and prepares invoices in Xero.
+Proposal drafting,sales,content_creation,42,240,110,0,Microsoft 365; HubSpot,Managers assemble proposals from previous documents and rate cards.
+Client document request follow-ups,operations,communication,1358,4,48,2,Microsoft 365; Karbon,Staff email and call clients to chase missing tax and audit documents.
+Engagement status reporting,executive,reporting,62,90,95,2,Karbon; Xero; Excel,"Weekly status packs on WIP, budget burn and deadlines for partners."
+Meeting scheduling,operations,scheduling,902,6,45,1,Microsoft 365,Assistants coordinate client meetings across partner calendars.
+Expense report approvals,finance,approval_workflow,723,8,55,3,Microsoft 365; Xero,Expense claims are emailed with receipts and approved by managers.
+IT access requests,it,it_support,121,15,60,0,Microsoft 365; SharePoint,Access to client folders and apps is requested and granted manually.

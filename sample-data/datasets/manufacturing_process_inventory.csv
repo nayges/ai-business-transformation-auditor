@@ -1,0 +1,10 @@
+process,department,category,avg_monthly_volume,avg_minutes_per_transaction,hourly_cost_usd,error_rate_pct,systems_involved,description
+Purchase order entry & confirmations,procurement,data_entry,1461,9,40,4,Epicor Kinetic ERP; Microsoft 365,Buyers key purchase orders and supplier confirmations into Epicor.
+Supplier invoice three-way matching,finance,reconciliation,2163,7,42,3,Epicor Kinetic ERP; Excel; Microsoft 365,AP matches invoices to POs and goods receipts before payment.
+Shipping document preparation,operations,document_processing,1803,5,34,2,Epicor Kinetic ERP; UPS WorldShip,"Packing lists, bills of lading and certificates of conformance are prepared per shipment."
+Customer order status inquiries,customer_service,customer_inquiry,1310,6,36,1,Salesforce; Epicor Kinetic ERP,Inside sales answers order status and lead-time questions by phone and email.
+Quality inspection reporting,operations,reporting,224,45,52,3,Excel; Epicor Kinetic ERP,Quality engineers compile inspection results and non-conformance reports.
+Production schedule updates,operations,scheduling,163,60,50,5,Epicor Kinetic ERP; Excel,Planners rebuild the weekly machine schedule when orders or materials change.
+Maintenance work order approvals,operations,approval_workflow,460,12,45,2,Fiix CMMS; Microsoft 365,Maintenance requests are approved by supervisors by email before scheduling.
+Sales quote preparation,sales,lead_management,261,35,55,4,Salesforce; Excel,Estimators qualify RFQs and prepare quotes from drawings and cost sheets.
+New hire onboarding,human_resources,onboarding,18,300,40,5,ADP; Microsoft 365,"HR collects paperwork, safety training records and creates accounts for new hires."

@@ -1,0 +1,156 @@
+{
+  "_summary": "FICTIONAL accounting & advisory firm, document- and email-heavy client work, SOC 2 scope.",
+  "_fictional": true,
+  "_dataset": "datasets/professional-services_monthly_volumes.csv (monthly_volume = 12-month average)",
+  "company_name": "Harborview Advisory Group (fictional)",
+  "industry": "Professional services (accounting & advisory)",
+  "employees": 140,
+  "revenue_range": "10m_50m",
+  "departments": [
+    "sales",
+    "finance",
+    "operations",
+    "human_resources",
+    "it",
+    "executive"
+  ],
+  "existing_systems": [
+    "Microsoft 365",
+    "Xero",
+    "HubSpot",
+    "Karbon",
+    "SharePoint",
+    "DocuSign",
+    "Microsoft Teams"
+  ],
+  "default_hourly_cost": 65,
+  "bottlenecks": [
+    "Partners spend evenings writing proposals from old documents",
+    "Chasing clients for missing documents delays engagements",
+    "Billing requires reconciling timesheets across three systems"
+  ],
+  "technology_readiness": 3,
+  "data_availability": 3,
+  "compliance_requirements": [
+    "SOC 2",
+    "PIPEDA"
+  ],
+  "handles_personal_data": true,
+  "cash_realization_pct": 20,
+  "processes": [
+    {
+      "name": "Client onboarding & KYC checks",
+      "department": "operations",
+      "category": "onboarding",
+      "description": "Collecting ID, engagement letters and conflict checks for new clients.",
+      "monthly_volume": 36,
+      "avg_minutes_per_transaction": 180,
+      "hourly_cost": 70,
+      "error_rate_pct": 4,
+      "systems_involved": [
+        "Karbon",
+        "DocuSign",
+        "SharePoint"
+      ]
+    },
+    {
+      "name": "Timesheet-to-invoice billing",
+      "department": "finance",
+      "category": "reconciliation",
+      "description": "Billing team reconciles timesheets with engagement budgets and prepares invoices in Xero.",
+      "monthly_volume": 627,
+      "avg_minutes_per_transaction": 12,
+      "hourly_cost": 55,
+      "error_rate_pct": 3,
+      "systems_involved": [
+        "Karbon",
+        "Xero",
+        "Microsoft 365"
+      ]
+    },
+    {
+      "name": "Proposal drafting",
+      "department": "sales",
+      "category": "content_creation",
+      "description": "Managers assemble proposals from previous documents and rate cards.",
+      "monthly_volume": 42,
+      "avg_minutes_per_transaction": 240,
+      "hourly_cost": 110,
+      "error_rate_pct": 0,
+      "systems_involved": [
+        "Microsoft 365",
+        "HubSpot"
+      ]
+    },
+    {
+      "name": "Client document request follow-ups",
+      "department": "operations",
+      "category": "communication",
+      "description": "Staff email and call clients to chase missing tax and audit documents.",
+      "monthly_volume": 1358,
+      "avg_minutes_per_transaction": 4,
+      "hourly_cost": 48,
+      "error_rate_pct": 2,
+      "systems_involved": [
+        "Microsoft 365",
+        "Karbon"
+      ]
+    },
+    {
+      "name": "Engagement status reporting",
+      "department": "executive",
+      "category": "reporting",
+      "description": "Weekly status packs on WIP, budget burn and deadlines for partners.",
+      "monthly_volume": 62,
+      "avg_minutes_per_transaction": 90,
+      "hourly_cost": 95,
+      "error_rate_pct": 2,
+      "systems_involved": [
+        "Karbon",
+        "Xero",
+        "Excel"
+      ]
+    },
+    {
+      "name": "Meeting scheduling",
+      "department": "operations",
+      "category": "scheduling",
+      "description": "Assistants coordinate client meetings across partner calendars.",
+      "monthly_volume": 902,
+      "avg_minutes_per_transaction": 6,
+      "hourly_cost": 45,
+      "error_rate_pct": 1,
+      "systems_involved": [
+        "Microsoft 365"
+      ]
+    },
+    {
+      "name": "Expense report approvals",
+      "department": "finance",
+      "category": "approval_workflow",
+      "description": "Expense claims are emailed with receipts and approved by managers.",
+      "monthly_volume": 723,
+      "avg_minutes_per_transaction": 8,
+      "hourly_cost": 55,
+      "error_rate_pct": 3,
+      "systems_involved": [
+        "Microsoft 365",
+        "Xero"
+      ]
+    },
+    {
+      "name": "IT access requests",
+      "department": "it",
+      "category": "it_support",
+      "description": "Access to client folders and apps is requested and granted manually.",
+      "monthly_volume": 121,
+      "avg_minutes_per_transaction": 15,
+      "hourly_cost": 60,
+      "error_rate_pct": 0,
+      "systems_involved": [
+        "Microsoft 365",
+        "SharePoint"
+      ]
+    }
+  ]
+}

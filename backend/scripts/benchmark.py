@@ -41,7 +41,7 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=50)
     args = ap.parse_args()
 
-    raw = json.loads((ROOT / "sample-data" / "northwind_logistics.json").read_text())
+    raw = json.loads((ROOT / "sample-data" / "manufacturing_ridgeline.json").read_text())
     raw = {k: v for k, v in raw.items() if not k.startswith("_")}
     data = AssessmentInput.model_validate(raw).model_dump(mode="json")
 
@@ -52,7 +52,7 @@ def main() -> None:
         t = time.perf_counter()
         engine.analyze(data)
         samples.append(time.perf_counter() - t)
-    out.append(row("Engine: analyze() 8-process scenario (in-process)", samples))
+    out.append(row(f"Engine: analyze() {len(data['processes'])}-process manufacturing scenario (in-process)", samples))
 
     with httpx.Client(base_url=args.base_url, timeout=30) as c:
         c.get("/api/health")
@@ -64,6 +64,8 @@ def main() -> None:
         created = c.post("/api/assessments", json=raw).json()
         endpoints["GET /api/analyses/{id}"] = lambda: c.get(f"/api/analyses/{created['analysis_id']}")
         endpoints["GET /api/analyses/{id}/report.md"] = lambda: c.get(f"/api/analyses/{created['analysis_id']}/report.md")
+        endpoints["GET /api/analyses/{id}/report.csv"] = lambda: c.get(f"/api/analyses/{created['analysis_id']}/report.csv")
+        endpoints["GET /api/analyses/{id}/report.pdf (9-page PDF)"] = lambda: c.get(f"/api/analyses/{created['analysis_id']}/report.pdf")
         for name, fn in endpoints.items():
             samples = []
             for _ in range(args.n):

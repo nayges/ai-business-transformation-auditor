@@ -1,0 +1,9 @@
+process,department,2025-12,2026-01,2026-02,2026-03,2026-04,2026-05,2026-06,2026-07,2026-08,2026-09,2026-10,2026-11,average
+Client onboarding & KYC checks,operations,29,36,40,44,41,38,29,28,36,39,34,37,35.9
+Timesheet-to-invoice billing,finance,470,626,637,733,740,631,530,517,629,678,687,646,627.0
+Proposal drafting,sales,41,37,43,41,41,39,41,41,44,43,43,44,41.5
+Client document request follow-ups,operations,989,1364,1565,1707,1581,1368,1173,1076,1276,1402,1493,1304,1358.2
+Engagement status reporting,executive,64,59,60,60,61,59,60,64,63,64,64,60,61.5
+Meeting scheduling,operations,701,948,998,1138,1088,916,750,707,882,914,899,881,901.8
+Expense report approvals,finance,698,682,715,730,747,708,739,710,698,747,741,765,723.3
+IT access requests,it,125,116,113,115,124,120,130,114,115,128,126,121,120.6

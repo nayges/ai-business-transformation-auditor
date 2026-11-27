@@ -7,9 +7,14 @@ from functools import lru_cache
 from pathlib import Path
 
 SCENARIO_FILES = {
-    "northwind-logistics": "northwind_logistics.json",
-    "maple-health-clinics": "maple_health_clinics.json",
-    "brightcart-retail": "brightcart_retail.json",
+    "ecommerce": "ecommerce_brightcart.json",
+    "professional-services": "professional_services_harborview.json",
+    "manufacturing": "manufacturing_ridgeline.json",
+}
+SCENARIO_LABELS = {
+    "ecommerce": "E-commerce",
+    "professional-services": "Professional services",
+    "manufacturing": "Manufacturing",
 }
 
 

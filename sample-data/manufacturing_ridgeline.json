@@ -1,0 +1,171 @@
+{
+  "_summary": "FICTIONAL precision-machining manufacturer, ERP plus spreadsheets, low data maturity on the shop floor.",
+  "_fictional": true,
+  "_dataset": "datasets/manufacturing_monthly_volumes.csv (monthly_volume = 12-month average)",
+  "company_name": "Ridgeline Precision Components (fictional)",
+  "industry": "Manufacturing (precision machined parts)",
+  "employees": 610,
+  "revenue_range": "50m_250m",
+  "departments": [
+    "operations",
+    "procurement",
+    "finance",
+    "customer_service",
+    "sales",
+    "human_resources",
+    "it",
+    "executive"
+  ],
+  "existing_systems": [
+    "Epicor Kinetic ERP",
+    "Excel",
+    "Microsoft 365",
+    "Salesforce",
+    "Fiix CMMS",
+    "UPS WorldShip",
+    "ADP"
+  ],
+  "default_hourly_cost": 38,
+  "bottlenecks": [
+    "Purchase orders and supplier confirmations are re-keyed into the ERP",
+    "Supplier invoices are three-way matched by hand",
+    "Quality inspection data lives in spreadsheets and paper travellers"
+  ],
+  "technology_readiness": 3,
+  "data_availability": 2,
+  "compliance_requirements": [
+    "ISO 27001",
+    "SOX"
+  ],
+  "handles_personal_data": false,
+  "cash_realization_pct": 30,
+  "processes": [
+    {
+      "name": "Purchase order entry & confirmations",
+      "department": "procurement",
+      "category": "data_entry",
+      "description": "Buyers key purchase orders and supplier confirmations into Epicor.",
+      "monthly_volume": 1461,
+      "avg_minutes_per_transaction": 9,
+      "hourly_cost": 40,
+      "error_rate_pct": 4,
+      "systems_involved": [
+        "Epicor Kinetic ERP",
+        "Microsoft 365"
+      ]
+    },
+    {
+      "name": "Supplier invoice three-way matching",
+      "department": "finance",
+      "category": "reconciliation",
+      "description": "AP matches invoices to POs and goods receipts before payment.",
+      "monthly_volume": 2163,
+      "avg_minutes_per_transaction": 7,
+      "hourly_cost": 42,
+      "error_rate_pct": 3,
+      "systems_involved": [
+        "Epicor Kinetic ERP",
+        "Excel",
+        "Microsoft 365"
+      ]
+    },
+    {
+      "name": "Shipping document preparation",
+      "department": "operations",
+      "category": "document_processing",
+      "description": "Packing lists, bills of lading and certificates of conformance are prepared per shipment.",
+      "monthly_volume": 1803,
+      "avg_minutes_per_transaction": 5,
+      "hourly_cost": 34,
+      "error_rate_pct": 2,
+      "systems_involved": [
+        "Epicor Kinetic ERP",
+        "UPS WorldShip"
+      ]
+    },
+    {
+      "name": "Customer order status inquiries",
+      "department": "customer_service",
+      "category": "customer_inquiry",
+      "description": "Inside sales answers order status and lead-time questions by phone and email.",
+      "monthly_volume": 1310,
+      "avg_minutes_per_transaction": 6,
+      "hourly_cost": 36,
+      "error_rate_pct": 1,
+      "systems_involved": [
+        "Salesforce",
+        "Epicor Kinetic ERP"
+      ]
+    },
+    {
+      "name": "Quality inspection reporting",
+      "department": "operations",
+      "category": "reporting",
+      "description": "Quality engineers compile inspection results and non-conformance reports.",
+      "monthly_volume": 224,
+      "avg_minutes_per_transaction": 45,
+      "hourly_cost": 52,
+      "error_rate_pct": 3,
+      "systems_involved": [
+        "Excel",
+        "Epicor Kinetic ERP"
+      ]
+    },
+    {
+      "name": "Production schedule updates",
+      "department": "operations",
+      "category": "scheduling",
+      "description": "Planners rebuild the weekly machine schedule when orders or materials change.",
+      "monthly_volume": 163,
+      "avg_minutes_per_transaction": 60,
+      "hourly_cost": 50,
+      "error_rate_pct": 5,
+      "systems_involved": [
+        "Epicor Kinetic ERP",
+        "Excel"
+      ]
+    },
+    {
+      "name": "Maintenance work order approvals",
+      "department": "operations",
+      "category": "approval_workflow",
+      "description": "Maintenance requests are approved by supervisors by email before scheduling.",
+      "monthly_volume": 460,
+      "avg_minutes_per_transaction": 12,
+      "hourly_cost": 45,
+      "error_rate_pct": 2,
+      "systems_involved": [
+        "Fiix CMMS",
+        "Microsoft 365"
+      ]
+    },
+    {
+      "name": "Sales quote preparation",
+      "department": "sales",
+      "category": "lead_management",
+      "description": "Estimators qualify RFQs and prepare quotes from drawings and cost sheets.",
+      "monthly_volume": 261,
+      "avg_minutes_per_transaction": 35,
+      "hourly_cost": 55,
+      "error_rate_pct": 4,
+      "systems_involved": [
+        "Salesforce",
+        "Excel"
+      ]
+    },
+    {
+      "name": "New hire onboarding",
+      "department": "human_resources",
+      "category": "onboarding",
+      "description": "HR collects paperwork, safety training records and creates accounts for new hires.",
+      "monthly_volume": 18,
+      "avg_minutes_per_transaction": 300,
+      "hourly_cost": 40,
+      "error_rate_pct": 5,
+      "systems_involved": [
+        "ADP",
+        "Microsoft 365"
+      ]
+    }
+  ]
+}

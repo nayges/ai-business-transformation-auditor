@@ -59,14 +59,17 @@ def _load(name: str) -> dict:
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
+SCENARIO_FILES = ("ecommerce_brightcart.json", "professional_services_harborview.json", "manufacturing_ridgeline.json")
+
+
 @pytest.fixture
-def northwind() -> dict:
-    return copy.deepcopy(_load("northwind_logistics.json"))
+def manufacturing() -> dict:
+    return copy.deepcopy(_load("manufacturing_ridgeline.json"))
 
 
 @pytest.fixture
 def all_scenarios() -> list[dict]:
-    return [_load(n) for n in ("northwind_logistics.json", "maple_health_clinics.json", "brightcart_retail.json")]
+    return [_load(n) for n in SCENARIO_FILES]
 
 
 @pytest.fixture
