@@ -118,6 +118,15 @@ Northwind scenario (8 processes).
 These numbers describe single-user responsiveness on this machine only. **No load or concurrency
 testing was performed.**
 
+## Continuous integration (GitHub Actions)
+
+The first CI run on GitHub failed only in the `secret-scan` job. The `gitleaks-action` could not resolve
+the parent of the repository's root commit (`<root>^`) on a first push. Backend, frontend and e2e jobs
+passed in that run. The job was switched to the gitleaks CLI, and run
+[45935978248](https://github.com/nayges/ai-business-transformation-auditor/actions/runs/45935978248)
+then passed all four jobs: **backend** (pytest + coverage on Python 3.12 with a PostgreSQL 17 service),
+**frontend** (lint + build on Node 22), **e2e** (Playwright Chromium) and **secret-scan** (gitleaks).
+
 ## Not measured
 
 - Docker image build/run times (Docker unavailable)
