@@ -99,7 +99,7 @@ def build_opportunities(a: dict) -> list[dict]:
                 scenario=name,
             ).as_dict()
         risk_level, risk_points, risk_reasons = _risk(p, a, complexity)
-        weeks = math.ceil(t["weeks"] * (1 + 0.25 * extra))
+        weeks = max(4, math.ceil(t["weeks"] * (1 + 0.25 * extra)))
         exp = scenarios["expected"]
         error_rate = roi.safe_number(p.get("error_rate_pct"))
         rework_hours = exp["current_monthly_hours"] * error_rate / 100
@@ -145,12 +145,18 @@ def build_opportunities(a: dict) -> list[dict]:
 
 
 def _timeline(weeks: int) -> list[dict]:
+    """Split the duration into four phases whose durations sum exactly to ``max(weeks, 4)``."""
     split = [("Discovery & design", 0.15), ("Build & integrate", 0.5), ("Pilot with human review", 0.25), ("Rollout & handover", 0.10)]
-    out, start = [], 0
-    for name, share in split:
-        dur = max(1, round(weeks * share))
-        out.append({"phase": name, "start_week": start + 1, "duration_weeks": dur})
-        start += dur
+    total = max(weeks, len(split))
+    out, start, cum = [], 0, 0.0
+    for i, (name, share) in enumerate(split):
+        cum += share
+        remaining_phases = len(split) - i - 1
+        end = total if remaining_phases == 0 else round(total * cum)
+        end = max(end, start + 1)  # at least one week per phase
+        end = min(end, total - remaining_phases)  # leave room for later phases
+        out.append({"phase": name, "start_week": start + 1, "duration_weeks": end - start})
+        start = end
     return out
 
 
