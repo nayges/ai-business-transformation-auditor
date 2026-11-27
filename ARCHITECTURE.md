@@ -12,8 +12,8 @@ flowchart TB
   end
   subgraph Server["FastAPI (Uvicorn)"]
     MW[Middleware<br/>security headers · rate limit · body size · CORS]
-    R1[routers/system.py<br/>health · meta]
-    R2[routers/assessments.py<br/>assessments · analyses · report · ROI · demo]
+    R1[routers/system.py<br/>health · meta · config status]
+    R2[routers/assessments.py<br/>assessments · analyses · reports · AI review · ROI · demo]
     R3[routers/workflow.py<br/>approval gate · n8n dispatch]
     subgraph Services
       S1[schemas.py + sanitize.py<br/>validation & sanitisation]
@@ -21,8 +21,8 @@ flowchart TB
       S3[roi.py<br/>deterministic financials]
       S4[catalog.py<br/>documented rule base]
       S5[governance.py · roadmap.py]
-      S6[ai_provider.py<br/>OpenAI-compatible adapter]
-      S7[report.py<br/>Markdown export]
+      S6[ai_provider.py<br/>OpenAI-compatible adapter<br/>+ demo-only simulated suggestions]
+      S7[report.py · exports.py<br/>Markdown · PDF · CSV]
     end
   end
   DB[(PostgreSQL 17)]
@@ -34,6 +34,7 @@ flowchart TB
   R2 --> S7
   R2 & R3 --> DB
   R3 -->|approved only| N8N
+  N8N -->|GET /api/approvals/id before email| R3
 ```
 
 ## Repository layout
@@ -42,12 +43,12 @@ flowchart TB
 |---|---|
 | `backend/app/` | FastAPI app (`main.py`), config, DB, ORM models, schemas, security, routers, services |
 | `backend/scripts/benchmark.py` | Latency measurement script used for BENCHMARKS.md |
-| `frontend/src/` | React SPA: `pages/` (overview, wizard, assessments, ROI calculator, approvals, methodology), `pages/analysis/` (dashboard, opportunities, ROI, roadmap, governance, report) |
-| `tests/backend/` | Pytest suites (unit, integration, validation, security, AI adapter) |
+| `frontend/src/` | React SPA: `state.tsx` (meta, theme, active analysis, preferences in localStorage), `components/` (sidebar layout, UI primitives, loading/empty states), `pages/` (the eight sidebar pages), `views/` (dashboard, opportunity list, AI review, ROI, roadmap, governance, wizard, calculator, formulas) |
+| `tests/backend/` | Pytest suites (unit, integration, validation, security, AI adapter, reports, n8n workflows) |
 | `tests/e2e/` | Playwright end-to-end tests and screenshot capture |
-| `sample-data/` | Three fictional demo scenarios (JSON) |
-| `workflows/` | n8n workflow export |
-| `demo/` | CLI demo script |
+| `sample-data/` | Three fictional demo scenarios (JSON) and their synthetic datasets (`datasets/`) |
+| `workflows/` | Five n8n workflows, README (credentials, config, integration), `live-check/` |
+| `demo/` | CLI demo, synthetic data generator, report export script, generated reports |
 | `docs/` | API reference, guides, portfolio material |
 
 ## Data model
@@ -117,3 +118,45 @@ even if the rule base changes later. Re-running an analysis creates a new row in
 | OpenAI-compatible HTTP adapter (httpx) instead of a vendor SDK | Provider-agnostic, easy to mock in tests, reduces vendor lock-in. |
 | `create_all` instead of migrations | Keeps the portfolio project simple. Alembic is listed as a next step. |
 | In-memory rate limiter | No extra infrastructure for demo/single-instance use. Documented as a limitation. |
+
+## Reports (v1.1)
+
+`services/exports.py` builds the PDF (reportlab platypus: tables, a bar chart of the three scenarios, page
+footer, fictional-data banner) and the long-format CSV from the stored analysis result alone. The analysis
+result carries `assessment_summary`, `tech_stack` and `assumptions`, so every export format is reproducible from
+one JSONB snapshot without re-reading the assessment. Both formats share the same eight section titles
+(`exports.SECTIONS`), and tests extract the PDF text with pypdf to check them.
+
+## Frontend state (v1.1)
+
+`AppProvider` (`state.tsx`) loads `/api/meta` once, keeps the *active analysis* id, theme, reviewer name and the
+simulated-AI preference in `localStorage`, and loads the active analysis for every page. Pages that need an
+analysis are wrapped in `RequireAnalysis`, which renders the loading, error (with retry) and empty states. The
+theme is a `dark` class on `<html>`, applied by an inline script in `index.html` before first paint; Tailwind's
+`dark:` variant is bound to that class (`@custom-variant`), and shared utility colours have unlayered dark
+overrides in `index.css`.
+
+## n8n integration (v1.1)
+
+```mermaid
+sequenceDiagram
+  participant Req as Requester (n8n webhook / app)
+  participant WF4 as n8n workflow 4 (email)
+  participant API as Auditor API
+  participant Appr as Approver (app or n8n form, workflow 5)
+  Req->>WF4: analysis_id, recipient, requested_by
+  WF4->>API: POST /analyses/{id}/actions (send_email_report)
+  API-->>WF4: 202 pending
+  WF4-->>Req: approval_id + resume_url
+  Note over WF4: Wait node (max 72 h)
+  Appr->>API: POST /approvals/{id}/decision (approver ≠ requester)
+  Appr->>WF4: resume_url
+  WF4->>API: GET /approvals/{id}
+  alt approved by a second person
+    WF4->>API: GET /analyses/{id}/report.pdf
+    WF4->>WF4: Send Email (PDF attached)
+  else pending / rejected / timeout
+    WF4->>WF4: nothing sent
+  end
+```
+

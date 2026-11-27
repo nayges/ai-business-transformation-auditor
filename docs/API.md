@@ -24,8 +24,11 @@ violation · `413` body > 512 KB · `422` validation (structured, see below) · 
 `{"status": "ok", "database": "ok"}`
 
 ### `GET /api/meta`
-Mode, whether AI is enabled, engine name, whether n8n is configured, and the enums the UI uses
-(departments, process categories, revenue ranges, compliance options).
+Mode, whether AI is enabled, engine name, whether n8n is configured, the enums the UI uses
+(departments, process categories, revenue ranges, compliance options), and a `config` object for the Settings
+page: `ai_provider`, `ai_base_url_host` (host only), `ai_model_configured`, `ai_api_key_present`,
+`admin_api_key_present`, `auth_required`, `simulated_ai_available`, `n8n_webhook_host`,
+`rate_limit_per_minute`, `max_request_bytes`. Key values are never returned, only whether they are set.
 
 ## Assessments
 
@@ -94,12 +97,28 @@ Each opportunity includes: `problem_description`, `recommended_solution`, `recom
 `implementation_weeks`, `implementation_timeline`, `financially_justified`, `estimate_source`
 and, if AI is enabled, `ai_narrative` / `ai_suggested_estimates`.
 
-### `GET /api/analyses/{id}/report.md`
-`text/markdown` executive report (attachment).
+### `GET /api/analyses/{id}/report.pdf` · `report.csv` · `report.md`
+Executive report as an attachment (`Content-Disposition: attachment; filename="ai-audit-<company>-<id8>.<ext>"`).
+
+- **PDF** (`application/pdf`): eight numbered sections — executive summary, business assessment, automation
+  opportunities, financial projections (scenario table + chart + per-opportunity table), risk assessment,
+  recommended technology stack, transformation roadmap, assumptions and limitations — with a fictional-data
+  banner for demo analyses.
+- **CSV** (`text/csv; charset=utf-8`, UTF-8 BOM): long format with columns `section,subject,field,value`, one row
+  per value, same eight sections. Text cells starting with `= + - @` are prefixed with `'` (formula injection).
+- **Markdown** (`text/markdown`).
+
+AI-suggested estimates appear in the reports as "not used in totals" with their review status.
 
 ### `POST /api/analyses/{id}/ai-estimates/{opp_id}/review`
 `{"decision": "accept" | "reject", "reviewer": "name"}` → `{"status": "accepted" | "rejected"}`.
-`409` if the opportunity has no AI suggestions. Deterministic figures are never modified.
+Stores `reviewed_by` and `reviewed_at` and writes an audit event. `409` if the opportunity has no AI suggestions
+or they were already reviewed. Deterministic figures are never modified.
+
+### `?simulate_ai=true` (demo mode only)
+Accepted by `POST /api/assessments`, `POST /api/assessments/{id}/analyze` and `POST /api/demo/scenarios/{key}/load`.
+Adds clearly labelled *simulated* AI narrative and AI-suggested estimates (`simulated: true`, `pending_review`)
+without calling any model, so the review UI can be demonstrated. `403` in production mode.
 
 ## ROI calculator
 
@@ -137,16 +156,22 @@ Response (`expected` shown; `conservative` and `optimistic` have the same shape)
 ## Demo
 
 ### `GET /api/demo/scenarios`
-`[{"key": "northwind-logistics", "company_name": "…", "fictional": true, …}, …]`
+`[{"key": "ecommerce", "sector": "E-commerce", "company_name": "BrightCart Home Goods (fictional)", "employees": 95,
+"processes": 6, "dataset": "datasets/ecommerce_monthly_volumes.csv (…)", "fictional": true, …}, …]`
 
 ### `POST /api/demo/scenarios/{key}/load` → `201`
-Keys: `northwind-logistics`, `maple-health-clinics`, `brightcart-retail`.
+Keys: `ecommerce`, `professional-services`, `manufacturing`.
 
 ## Approvals (human-in-the-loop)
 
 ### `POST /api/analyses/{id}/actions` → `202`
-`{"action": "send_roadmap_to_n8n", "requested_by": "alice@example.com"}` → pending approval request.
-Nothing is sent at this point.
+`{"action": "send_roadmap_to_n8n", "requested_by": "alice@example.com"}` or
+`{"action": "send_email_report", "requested_by": "alice@example.com", "recipient": "cfo@example.com"}`
+(`recipient` required and validated for email) → pending approval request. Nothing is sent at this point.
+
+### `GET /api/approvals/{id}`
+Single approval request (`status`, `action`, `requested_by`, `decided_by`, `recipient`, `outcome`). n8n
+workflow 4 calls this after resuming and sends the email only if it is `approved` by a different person.
 
 ### `GET /api/approvals?status=pending`
 
@@ -155,5 +180,7 @@ Nothing is sent at this point.
 
 - `403` if `decided_by` equals `requested_by` (case-insensitive)
 - `409` if already decided
-- On approve: if `N8N_WEBHOOK_URL` is set, the roadmap payload is POSTed → status `dispatched` or `failed`;
-  otherwise status `approved` with `outcome.reason` explaining no webhook is configured.
+- On approve (`send_roadmap_to_n8n`): if `N8N_WEBHOOK_URL` is set, the roadmap payload is POSTed → status
+  `dispatched` or `failed`; otherwise status `approved` with `outcome.reason` explaining no webhook is configured.
+- On approve (`send_email_report`): status `approved`; the app sends nothing itself
+  (`outcome.dispatched: false`). The n8n email workflow re-checks the approval and sends.

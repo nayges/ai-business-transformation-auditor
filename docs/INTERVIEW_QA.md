@@ -16,8 +16,8 @@ A test asserts the portfolio is byte-identical before and after AI enrichment.
 ### 3. What's the difference between productivity value and cash savings?
 Productivity value = hours released × loaded hourly cost. It's capacity, not cash. Cash savings only happen
 if spend actually drops (overtime, contractors, avoided hires). The user sets a `cash_realization_pct`, and the
-app reports net benefit and net *cash* benefit separately. In the Northwind case the productivity payback is
-5.9 months, but the cash payback is about 26 months.
+app reports net benefit and net *cash* benefit separately. In the fictional manufacturing case (Ridgeline) the
+productivity payback is 6.2 months, but the cash payback is about 26 months.
 
 ### 4. How do you handle zero, negative and missing values?
 At two layers. At the API boundary Pydantic rejects negatives and out-of-range values with a 422. Inside the
@@ -57,11 +57,12 @@ queries, generic error messages, and secrets only in env. Missing for real produ
 RBAC (SSO/OIDC), a distributed rate limiter, and migrations. These are documented in SECURITY.md.
 
 ### 10. How did you test it?
-88 pytest tests against a real PostgreSQL database: formula correctness with exact values, edge cases,
+113 pytest tests against a real PostgreSQL database: formula correctness with exact values, edge cases,
 engine determinism, consistency between dashboard and portfolio totals, validation, API flows, security
-(auth, rate limit, CORS, SQLi/XSS payloads, error leakage), and the AI adapter using `httpx.MockTransport`.
-Line coverage is 97%. Six Playwright tests drive the real UI end to end, including wizard validation and the
-approval flow. CI runs all of it with a Postgres service container.
+(auth, rate limit, CORS, SQLi/XSS payloads, error leakage), the AI adapter using `httpx.MockTransport`, PDF/CSV report contents (pypdf text extraction), and static
+validation of the n8n workflow graphs. Line coverage is 99%. Thirteen Playwright tests drive the real UI end to
+end: wizard validation, theme persistence, PDF/CSV downloads, AI-estimate approve/reject, email approval and a
+mobile overflow check. The five n8n workflows were also imported and run in a real n8n (16/16 checks). CI runs all of it with a Postgres service container.
 
 ### 11. Why an HTTP adapter instead of the OpenAI SDK?
 Any OpenAI-compatible endpoint works (OpenAI, gateways, self-hosted models) with a base URL change, which
@@ -82,3 +83,17 @@ benefits quarterly, keeping productivity value and cash separate.
 Making the tool useful without over-claiming. A single "ROI" number is what people ask for, but it hides the
 uncertainty and the capacity-vs-cash distinction. I chose three scenarios, two benefit measures, an explicit
 "not reached" payback state, and visible disclaimers. It's a bit more complex, but it's honest.
+
+### 13. How do you stop the email workflow from sending without approval?
+Three layers. The app never sends email; it only records a `send_email_report` approval request. The n8n
+workflow pauses at a Wait node after creating the request. When it is resumed — by the approval form or by
+anyone who knows the resume URL — it does not trust the resume call: it re-reads `GET /api/approvals/{id}` and
+sends only if the status is `approved`, the action is `send_email_report` and the approver differs from the
+requester. A pytest test proves the Send Email node is unreachable if either the Wait or the IF node is removed,
+and the live n8n check confirmed that resuming without approval, self-approval and rejection all send nothing.
+
+### 14. Why a "simulated AI" mode?
+To demonstrate and test the AI-review UI without an API key. It applies fixed factors to the deterministic
+numbers, is labelled "SIMULATED" in the engine label, the narrative and the reports, and returns 403 in
+production mode. It is a demo affordance, not a model.
+

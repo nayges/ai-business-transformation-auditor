@@ -13,8 +13,10 @@ Versions verified during development on 2026-11-26.
 | pydantic | 2.10.4 (pydantic-core 2.27.2) |
 | pydantic-settings | 2.7.0 |
 | httpx | 0.28.1 |
+| reportlab | 4.2.5 (PDF reports; pulls in pillow and chardet) |
 | pytest (dev) | 8.3.4 |
 | pytest-cov (dev) | 6.0.0 |
+| pypdf (dev) | 5.1.0 (reads generated PDFs in tests) |
 
 Python: developed on 3.13.5; CI and Docker image use 3.12.
 
@@ -44,7 +46,8 @@ Python: developed on 3.13.5; CI and Docker image use 3.12.
 | PostgreSQL | 17 (tested 17.12) |
 | Node.js | 22 (CI/Docker), 24.22.1 (development) |
 | nginx | 1.27-alpine |
-| n8n | 1.80.0 image tag in compose (optional) |
+| n8n | 1.80.0 image tag in compose (optional); workflows live-checked with n8n 1.123.102 from npm |
+| aiosmtpd | local SMTP sink for the n8n live check only (not a project dependency) |
 
 > Note: an attempt to use Playwright 1.49 failed because its system-dependency installer does not support
 > Debian 13. Upgrading to 1.65.1 fixed it.
