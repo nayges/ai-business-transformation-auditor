@@ -143,3 +143,40 @@ def enrich(a: dict, analysis: dict, settings: Settings, client: httpx.Client | N
     analysis["engine_label"] = f"Deterministic engine + AI narrative ({settings.ai_model}); financials deterministic"
     analysis["ai_status"] = {"used": True, "model": settings.ai_model, "injection_flags": flags}
     return analysis
+
+
+SIMULATED_MODEL = "simulated-demo-provider"
+
+
+def simulate(analysis: dict) -> dict:
+    """Demo-only stand-in for an AI provider. No model is called.
+
+    Produces deterministic, clearly labelled "AI-style" narrative and *suggested* numbers so the human
+    review workflow can be demonstrated and tested without an API key. The suggestions go through the
+    same quarantine as real AI output: they are ``pending_review`` and never used in calculations.
+    """
+    for i, o in enumerate(analysis["opportunities"]):
+        exp = o["scenarios"]["expected"]
+        # deterministic perturbation: alternate between over- and under-estimating
+        cost_factor = 0.8 if i % 2 == 0 else 1.3
+        hours_factor = 1.25 if i % 2 == 0 else 0.85
+        o["ai_narrative"] = {
+            "problem_description": o["problem_description"],
+            "recommended_solution": f"[Simulated AI] Start with a pilot on one team: {o['recommended_solution']}",
+            "recommended_tools": o["recommended_tools"],
+            "risks": o["risks_and_limitations"][:2],
+            "model": SIMULATED_MODEL,
+            "label": "SIMULATED AI output (demo mode, no model called)",
+        }
+        o["ai_suggested_estimates"] = {
+            "implementation_cost": round(o["estimated_implementation_cost"] * cost_factor, 2),
+            "monthly_hours_saved": round(exp["monthly_hours_saved"] * hours_factor, 1),
+            "review_status": "pending_review",
+            "simulated": True,
+            "note": "Not used in ROI calculations. Deterministic figures remain authoritative.",
+        }
+    analysis["engine"] = analysis["engine"] + "+simulated-ai"
+    analysis["engine_label"] = "Deterministic engine + SIMULATED AI suggestions (demo only, no model called); financials deterministic"
+    analysis["ai_status"] = {"used": False, "simulated": True, "model": SIMULATED_MODEL,
+                             "reason": "Simulated AI suggestions requested in demo mode; no external model was called."}
+    return analysis

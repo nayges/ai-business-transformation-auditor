@@ -8,8 +8,9 @@ H=(-H "Content-Type: application/json")
 echo "== Health";            curl -s "$API/api/health" | jq .
 echo "== Demo scenarios";    curl -s "${H[@]}" "$API/api/demo/scenarios" | jq -r '.[] | "\(.key)\t\(.company_name)"'
 
-echo "== Load fictional Northwind scenario"
-IDS=$(curl -s -X POST "${H[@]}" "$API/api/demo/scenarios/northwind-logistics/load")
+SCENARIO="${SCENARIO:-manufacturing}"   # ecommerce | professional-services | manufacturing
+echo "== Load fictional scenario: $SCENARIO"
+IDS=$(curl -s -X POST "${H[@]}" "$API/api/demo/scenarios/$SCENARIO/load")
 AID=$(echo "$IDS" | jq -r .analysis_id)
 echo "analysis_id=$AID"
 
@@ -29,5 +30,15 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST "${H[@]}" "$API/api/approvals/$
 echo "== Approval by a different person"
 curl -s -X POST "${H[@]}" "$API/api/approvals/$APID/decision" -d '{"decision":"approve","decided_by":"manager@example.com"}' | jq '{status, outcome}'
 
-echo "== First lines of the Markdown report"
-curl -s "${H[@]}" "$API/api/analyses/$AID/report.md" | head -n 25
+echo "== Email request: approval required, the app itself never sends email"
+EM=$(curl -s -X POST "${H[@]}" "$API/api/analyses/$AID/actions" -d '{"action":"send_email_report","requested_by":"analyst@example.com","recipient":"cfo@example.com"}')
+echo "$EM" | jq '{id, action, status, recipient}'
+
+echo "== Download reports"
+OUT="${OUT:-./audit-reports}"; mkdir -p "$OUT"
+for ext in pdf csv md; do
+  curl -s "${H[@]}" -o "$OUT/report-$SCENARIO.$ext" "$API/api/analyses/$AID/report.$ext"
+done
+ls -l "$OUT"
+echo "== First lines of the CSV report"
+head -n 8 "$OUT/report-$SCENARIO.csv"

@@ -241,6 +241,75 @@ def build_dashboard(a: dict, opps: list[dict], portfolio: dict, readiness: dict,
     }
 
 
+TOOL_CATEGORIES = {
+    "n8n": "Workflow orchestration",
+    "n8n orchestration": "Workflow orchestration",
+    "n8n scheduled workflows": "Workflow orchestration",
+    "OpenAI-compatible LLM": "Generative AI",
+    "OpenAI-compatible LLM (structured output)": "Generative AI",
+    "LLM drafting": "Generative AI",
+    "LLM summary (draft only)": "Generative AI",
+    "LLM ticket triage": "Generative AI",
+    "RAG over approved knowledge base": "Generative AI",
+}
+
+
+def build_tech_stack(opps: list[dict]) -> list[dict]:
+    """Aggregate recommended tools across opportunities (most widely used first)."""
+    stack: dict[str, dict] = {}
+    for o in opps:
+        for tool in o["recommended_tools"]:
+            t = stack.setdefault(tool, {"tool": tool, "category": TOOL_CATEGORIES.get(tool, "Integration / application"),
+                                        "opportunities": [], "departments": set()})
+            t["opportunities"].append(o["process_name"])
+            t["departments"].add(o["department_label"])
+    out = []
+    for t in stack.values():
+        out.append({**t, "departments": sorted(t["departments"]), "count": len(t["opportunities"])})
+    return sorted(out, key=lambda t: (-t["count"], t["tool"]))
+
+
+def assessment_summary(a: dict) -> dict:
+    return {
+        "company_name": a["company_name"],
+        "industry": a["industry"],
+        "employees": a["employees"],
+        "revenue_range": a["revenue_range"],
+        "departments": [DEPARTMENT_LABELS[d] for d in a["departments"]],
+        "existing_systems": a.get("existing_systems", []),
+        "bottlenecks": a.get("bottlenecks", []),
+        "technology_readiness": a["technology_readiness"],
+        "data_availability": a["data_availability"],
+        "compliance_requirements": a.get("compliance_requirements", []),
+        "handles_personal_data": a.get("handles_personal_data", False),
+        "default_hourly_cost": a["default_hourly_cost"],
+        "cash_realization_pct": a.get("cash_realization_pct", 25),
+        "processes": [
+            {"name": p["name"], "department": DEPARTMENT_LABELS[p["department"]], "category": p["category"],
+             "monthly_volume": p["monthly_volume"], "avg_minutes_per_transaction": p["avg_minutes_per_transaction"],
+             "hourly_cost": p.get("hourly_cost") or a["default_hourly_cost"], "error_rate_pct": p.get("error_rate_pct", 0)}
+            for p in a["processes"]
+        ],
+    }
+
+
+def assumptions(a: dict) -> list[str]:
+    sc = roi.SCENARIOS
+    return [
+        "All figures are planning estimates calculated from the assessment inputs and the documented rule base "
+        "(ROI_METHODOLOGY.md); they are not measured outcomes.",
+        "Automation rates and cost parameters per process type are planning assumptions, not benchmarks from real deployments.",
+        "Scenarios: " + "; ".join(
+            f"{k} = {v.automation_rate_key} automation rate, {v.adoption_factor:.0%} adoption, costs x{v.cost_multiplier}" for k, v in sc.items()
+        ) + ".",
+        f"Productivity value = released hours x fully loaded hourly cost (default ${a['default_hourly_cost']:g}/h); it represents capacity, not cash.",
+        f"Cash savings assume {a.get('cash_realization_pct', 25):g}% of released capacity is converted into actual spend reduction.",
+        "FTE equivalent uses 1,760 working hours per year.",
+        "No discounting (NPV/IRR), taxes, inflation, revenue uplift or quality benefits are modelled; error rates are reported as rework hours only.",
+        "Governance ratings are a structured starting point and not legal or compliance advice.",
+    ]
+
+
 def analyze(a: dict) -> dict:
     """Run the full deterministic analysis on a validated assessment dict (``AssessmentInput.model_dump(mode='json')``)."""
     opps = build_opportunities(a)
@@ -257,8 +326,11 @@ def analyze(a: dict) -> dict:
         "engine_label": "Deterministic rule-based engine (no AI model used)",
         "company_name": a["company_name"],
         "industry": a["industry"],
+        "assessment_summary": assessment_summary(a),
         "readiness": readiness,
         "opportunities": opps,
+        "tech_stack": build_tech_stack(opps),
+        "assumptions": assumptions(a),
         "portfolio": portfolio,
         "roadmap": roadmap,
         "governance": governance,

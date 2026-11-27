@@ -1,7 +1,9 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import PlainTextResponse
+from datetime import datetime, timezone
+
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import PlainTextResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,17 +13,25 @@ from ..db import get_session
 from ..models import Analysis, Assessment, AuditEvent
 from ..schemas import AssessmentInput
 from ..security import require_api_key
-from ..services import ai_provider, engine, roi
-from ..services.demo import load_scenarios
+from ..services import ai_provider, engine, exports, roi
+from ..services.demo import SCENARIO_LABELS, load_scenarios
 from ..services.report import to_markdown
 
 router = APIRouter(prefix="/api", tags=["assessments"], dependencies=[Depends(require_api_key)])
 
 
-def _run(session: Session, assessment: Assessment, settings: Settings) -> Analysis:
+def _check_simulate(simulate_ai: bool, settings: Settings) -> None:
+    if simulate_ai and settings.app_mode != "demo":
+        raise HTTPException(403, "Simulated AI suggestions are only available in demo mode")
+
+
+def _run(session: Session, assessment: Assessment, settings: Settings, simulate_ai: bool = False) -> Analysis:
     data = assessment.payload
     result = engine.analyze(data)
-    result = ai_provider.enrich(data, result, settings)
+    if simulate_ai:
+        result = ai_provider.simulate(result)
+    else:
+        result = ai_provider.enrich(data, result, settings)
     result["is_demo"] = assessment.is_demo
     analysis = Analysis(assessment_id=assessment.id, engine=result["engine"], result=result)
     session.add(analysis)
@@ -30,19 +40,22 @@ def _run(session: Session, assessment: Assessment, settings: Settings) -> Analys
     return analysis
 
 
-def _create(session: Session, payload: AssessmentInput, settings: Settings, demo_key: str | None = None) -> dict:
+def _create(session: Session, payload: AssessmentInput, settings: Settings, demo_key: str | None = None,
+            simulate_ai: bool = False) -> dict:
     data = payload.model_dump(mode="json")
     a = Assessment(company_name=data["company_name"], industry=data["industry"], payload=data,
                    is_demo=demo_key is not None, demo_scenario=demo_key)
     session.add(a)
     session.flush()
-    an = _run(session, a, settings)
+    an = _run(session, a, settings, simulate_ai)
     return {"assessment_id": a.id, "analysis_id": an.id, "is_demo": a.is_demo}
 
 
 @router.post("/assessments", status_code=201)
-def create_assessment(payload: AssessmentInput, session: Session = Depends(get_session), settings: Settings = Depends(get_settings)):
-    return _create(session, payload, settings)
+def create_assessment(payload: AssessmentInput, simulate_ai: bool = False, session: Session = Depends(get_session),
+                      settings: Settings = Depends(get_settings)):
+    _check_simulate(simulate_ai, settings)
+    return _create(session, payload, settings, simulate_ai=simulate_ai)
 
 
 @router.get("/assessments")
@@ -92,9 +105,11 @@ def delete_assessment(assessment_id: str, session: Session = Depends(get_session
 
 
 @router.post("/assessments/{assessment_id}/analyze", status_code=201)
-def reanalyze(assessment_id: str, session: Session = Depends(get_session), settings: Settings = Depends(get_settings)):
+def reanalyze(assessment_id: str, simulate_ai: bool = False, session: Session = Depends(get_session),
+              settings: Settings = Depends(get_settings)):
+    _check_simulate(simulate_ai, settings)
     a = _get_assessment(session, assessment_id)
-    an = _run(session, a, settings)
+    an = _run(session, a, settings, simulate_ai)
     return {"assessment_id": a.id, "analysis_id": an.id}
 
 
@@ -110,6 +125,28 @@ def report(analysis_id: str, session: Session = Depends(get_session)):
     md = to_markdown(an.result, an.result.get("is_demo", False))
     return PlainTextResponse(md, media_type="text/markdown; charset=utf-8",
                              headers={"Content-Disposition": f'attachment; filename="audit-{analysis_id[:8]}.md"'})
+
+
+def _report_filename(an: Analysis, ext: str) -> str:
+    import re
+
+    slug = re.sub(r"[^a-z0-9]+", "-", an.result["company_name"].lower()).strip("-")[:60] or "report"
+    return f"ai-audit-{slug}-{an.id[:8]}.{ext}"
+
+
+@router.get("/analyses/{analysis_id}/report.pdf")
+def report_pdf(analysis_id: str, session: Session = Depends(get_session)):
+    an = _get_analysis(session, analysis_id)
+    return Response(exports.to_pdf(an.result), media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="{_report_filename(an, "pdf")}"'})
+
+
+@router.get("/analyses/{analysis_id}/report.csv")
+def report_csv(analysis_id: str, session: Session = Depends(get_session)):
+    an = _get_analysis(session, analysis_id)
+    # UTF-8 BOM so spreadsheet tools detect the encoding
+    return Response("\ufeff" + exports.to_csv(an.result), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{_report_filename(an, "csv")}"'})
 
 
 class EstimateReview(BaseModel):
@@ -130,8 +167,11 @@ def review_ai_estimate(analysis_id: str, opp_id: str, body: EstimateReview, sess
             if "ai_suggested_estimates" not in o:
                 raise HTTPException(409, "This opportunity has no AI-suggested estimates to review")
             est = dict(o["ai_suggested_estimates"])
+            if est.get("review_status") != "pending_review":
+                raise HTTPException(409, f"Estimate already {est.get('review_status')}")
             est["review_status"] = "accepted" if body.decision == "accept" else "rejected"
             est["reviewed_by"] = body.reviewer
+            est["reviewed_at"] = datetime.now(timezone.utc).isoformat()
             o["ai_suggested_estimates"] = est
             break
     else:
@@ -163,16 +203,19 @@ def calculate_roi(body: RoiRequest):
 @router.get("/demo/scenarios")
 def demo_scenarios():
     return [
-        {"key": k, "company_name": v["company_name"], "industry": v["industry"], "employees": v["employees"],
-         "processes": len(v["processes"]), "summary": v.get("_summary", ""), "fictional": True}
+        {"key": k, "sector": SCENARIO_LABELS[k], "company_name": v["company_name"], "industry": v["industry"],
+         "employees": v["employees"], "processes": len(v["processes"]), "summary": v.get("_summary", ""),
+         "dataset": v.get("_dataset"), "fictional": True}
         for k, v in load_scenarios().items()
     ]
 
 
 @router.post("/demo/scenarios/{key}/load", status_code=201)
-def load_demo(key: str, request: Request, session: Session = Depends(get_session), settings: Settings = Depends(get_settings)):
+def load_demo(key: str, simulate_ai: bool = False, session: Session = Depends(get_session),
+              settings: Settings = Depends(get_settings)):
+    _check_simulate(simulate_ai, settings)
     scenarios = load_scenarios()
     if key not in scenarios:
         raise HTTPException(404, "Unknown demo scenario")
     raw = {k: v for k, v in scenarios[key].items() if not k.startswith("_")}
-    return _create(session, AssessmentInput.model_validate(raw), settings, demo_key=key)
+    return _create(session, AssessmentInput.model_validate(raw), settings, demo_key=key, simulate_ai=simulate_ai)
