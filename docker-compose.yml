@@ -1,0 +1,64 @@
+# Local stack: PostgreSQL + FastAPI backend + React frontend (nginx), optional n8n.
+#   cp .env.example .env   # then edit secrets
+#   docker compose up --build
+#   docker compose --profile automation up --build   # also starts n8n on :5678
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-auditor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-auditor}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-auditor}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # Not published to the host by default; uncomment for local debugging only.
+    # ports: ["5432:5432"]
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_MODE: ${APP_MODE:-demo}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-auditor}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-auditor}
+      AI_PROVIDER: ${AI_PROVIDER:-deterministic}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+      AI_API_KEY: ${AI_API_KEY:-}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:8080"
+
+  n8n:
+    image: n8nio/n8n:1.80.0
+    profiles: ["automation"]
+    environment:
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: UTC
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ./workflows:/workflows:ro
+
+volumes:
+  pgdata:
+  n8ndata:
