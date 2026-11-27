@@ -18,6 +18,8 @@ export default defineConfig({
     {
       command: `${PY} -m uvicorn app.main:app --port 8000`,
       cwd: '../../backend',
+      // The whole suite runs from one client IP; raise the per-client limit so tests do not trip it.
+      env: { RATE_LIMIT_PER_MINUTE: process.env.RATE_LIMIT_PER_MINUTE ?? '5000' },
       url: 'http://localhost:8000/api/health',
       reuseExistingServer: true,
       timeout: 60_000,

@@ -1,0 +1,599 @@
+﻿section,subject,field,value
+Executive summary,Harborview Advisory Group (fictional),Report generated (UTC),2026-11-27 04:14
+Executive summary,Harborview Advisory Group (fictional),Data,"FICTIONAL DEMONSTRATION DATA - simulated inputs, calculated estimates"
+Executive summary,Harborview Advisory Group (fictional),Engine,Deterministic rule-based engine (no AI model used)
+Executive summary,Harborview Advisory Group (fictional),Automation readiness,68.1/100 (Moderate)
+Executive summary,Harborview Advisory Group (fictional),Processes analysed,8
+Executive summary,Harborview Advisory Group (fictional),Opportunities identified (financially justified),8 (8)
+Executive summary,Harborview Advisory Group (fictional),"Annual productivity value (capacity, expected)","$283,169"
+Executive summary,Harborview Advisory Group (fictional),"Annual cash savings (estimated, expected)","$56,634"
+Executive summary,Harborview Advisory Group (fictional),Annual net benefit (expected),"$266,586"
+Executive summary,Harborview Advisory Group (fictional),Implementation cost (expected),"$118,800"
+Executive summary,Harborview Advisory Group (fictional),Payback period (expected),5.3 months
+Executive summary,Harborview Advisory Group (fictional),First-year ROI (expected),124%
+Executive summary,Harborview Advisory Group (fictional),Hours released per year,"4,100 (~2.3 FTE)"
+Executive summary,Harborview Advisory Group (fictional),Overall governance risk,Medium
+Business assessment,Company profile,industry,Professional services (accounting & advisory)
+Business assessment,Company profile,employees,140
+Business assessment,Company profile,revenue_range,10m_50m
+Business assessment,Company profile,technology_readiness,3
+Business assessment,Company profile,data_availability,3
+Business assessment,Company profile,default_hourly_cost,65.0
+Business assessment,Company profile,cash_realization_pct,20.0
+Business assessment,Company profile,handles_personal_data,True
+Business assessment,Company profile,departments,Sales; Finance; Operations; Human Resources; IT; Executive Management
+Business assessment,Company profile,existing_systems,Microsoft 365; Xero; HubSpot; Karbon; SharePoint; DocuSign; Microsoft Teams
+Business assessment,Company profile,compliance_requirements,SOC 2; PIPEDA
+Business assessment,Bottleneck,description,Partners spend evenings writing proposals from old documents
+Business assessment,Bottleneck,description,Chasing clients for missing documents delays engagements
+Business assessment,Bottleneck,description,Billing requires reconciling timesheets across three systems
+Business assessment,Process: Client onboarding & KYC checks,department,Operations
+Business assessment,Process: Client onboarding & KYC checks,category,onboarding
+Business assessment,Process: Client onboarding & KYC checks,monthly_volume,36.0
+Business assessment,Process: Client onboarding & KYC checks,avg_minutes_per_transaction,180.0
+Business assessment,Process: Client onboarding & KYC checks,hourly_cost,70.0
+Business assessment,Process: Client onboarding & KYC checks,error_rate_pct,4.0
+Business assessment,Process: Timesheet-to-invoice billing,department,Finance
+Business assessment,Process: Timesheet-to-invoice billing,category,reconciliation
+Business assessment,Process: Timesheet-to-invoice billing,monthly_volume,627.0
+Business assessment,Process: Timesheet-to-invoice billing,avg_minutes_per_transaction,12.0
+Business assessment,Process: Timesheet-to-invoice billing,hourly_cost,55.0
+Business assessment,Process: Timesheet-to-invoice billing,error_rate_pct,3.0
+Business assessment,Process: Proposal drafting,department,Sales
+Business assessment,Process: Proposal drafting,category,content_creation
+Business assessment,Process: Proposal drafting,monthly_volume,42.0
+Business assessment,Process: Proposal drafting,avg_minutes_per_transaction,240.0
+Business assessment,Process: Proposal drafting,hourly_cost,110.0
+Business assessment,Process: Proposal drafting,error_rate_pct,0.0
+Business assessment,Process: Client document request follow-ups,department,Operations
+Business assessment,Process: Client document request follow-ups,category,communication
+Business assessment,Process: Client document request follow-ups,monthly_volume,1358.0
+Business assessment,Process: Client document request follow-ups,avg_minutes_per_transaction,4.0
+Business assessment,Process: Client document request follow-ups,hourly_cost,48.0
+Business assessment,Process: Client document request follow-ups,error_rate_pct,2.0
+Business assessment,Process: Engagement status reporting,department,Executive Management
+Business assessment,Process: Engagement status reporting,category,reporting
+Business assessment,Process: Engagement status reporting,monthly_volume,62.0
+Business assessment,Process: Engagement status reporting,avg_minutes_per_transaction,90.0
+Business assessment,Process: Engagement status reporting,hourly_cost,95.0
+Business assessment,Process: Engagement status reporting,error_rate_pct,2.0
+Business assessment,Process: Meeting scheduling,department,Operations
+Business assessment,Process: Meeting scheduling,category,scheduling
+Business assessment,Process: Meeting scheduling,monthly_volume,902.0
+Business assessment,Process: Meeting scheduling,avg_minutes_per_transaction,6.0
+Business assessment,Process: Meeting scheduling,hourly_cost,45.0
+Business assessment,Process: Meeting scheduling,error_rate_pct,1.0
+Business assessment,Process: Expense report approvals,department,Finance
+Business assessment,Process: Expense report approvals,category,approval_workflow
+Business assessment,Process: Expense report approvals,monthly_volume,723.0
+Business assessment,Process: Expense report approvals,avg_minutes_per_transaction,8.0
+Business assessment,Process: Expense report approvals,hourly_cost,55.0
+Business assessment,Process: Expense report approvals,error_rate_pct,3.0
+Business assessment,Process: IT access requests,department,IT
+Business assessment,Process: IT access requests,category,it_support
+Business assessment,Process: IT access requests,monthly_volume,121.0
+Business assessment,Process: IT access requests,avg_minutes_per_transaction,15.0
+Business assessment,Process: IT access requests,hourly_cost,60.0
+Business assessment,Process: IT access requests,error_rate_pct,0.0
+Automation opportunities,#1 Proposal drafting,department,Sales
+Automation opportunities,#1 Proposal drafting,priority_score,96.1
+Automation opportunities,#1 Proposal drafting,quadrant,Quick win
+Automation opportunities,#1 Proposal drafting,problem,"Marketing teams draft routine content (product copy, social posts, newsletters) from scratch. Context: Managers assemble proposals from previous documents and rate cards."
+Automation opportunities,#1 Proposal drafting,recommended_solution,"LLM-assisted content drafting with brand guidelines, plagiarism checks and editorial approval."
+Automation opportunities,#1 Proposal drafting,recommended_tools,OpenAI-compatible LLM; Brand style guide prompts; CMS integration
+Automation opportunities,#1 Proposal drafting,complexity,Low
+Automation opportunities,#1 Proposal drafting,implementation_cost_usd,6000.0
+Automation opportunities,#1 Proposal drafting,monthly_operating_cost_usd,152.1
+Automation opportunities,#1 Proposal drafting,monthly_hours_saved_expected,51.07
+Automation opportunities,#1 Proposal drafting,annual_productivity_value_usd_expected,67415.04
+Automation opportunities,#1 Proposal drafting,annual_cash_savings_usd_expected,13483.01
+Automation opportunities,#1 Proposal drafting,payback_months_expected,1.1
+Automation opportunities,#1 Proposal drafting,risk_level,Low
+Automation opportunities,#1 Proposal drafting,risks,Factual errors; IP/copyright concerns; Off-brand tone; Output can reach customers or the public
+Automation opportunities,#1 Proposal drafting,human_oversight,Editor approves every published item.
+Automation opportunities,#1 Proposal drafting,implementation_weeks,4
+Automation opportunities,#2 Engagement status reporting,department,Executive Management
+Automation opportunities,#2 Engagement status reporting,priority_score,77.0
+Automation opportunities,#2 Engagement status reporting,quadrant,Strategic project
+Automation opportunities,#2 Engagement status reporting,problem,"Recurring reports are assembled manually from spreadsheets and exports. Context: Weekly status packs on WIP, budget burn and deadlines for partners."
+Automation opportunities,#2 Engagement status reporting,recommended_solution,Automated data pipelines and scheduled dashboards; AI-generated narrative summaries clearly labelled as drafts.
+Automation opportunities,#2 Engagement status reporting,recommended_tools,BI dashboard; n8n scheduled workflows; Data warehouse / SQL; LLM summary (draft only)
+Automation opportunities,#2 Engagement status reporting,complexity,Medium
+Automation opportunities,#2 Engagement status reporting,implementation_cost_usd,18400.0
+Automation opportunities,#2 Engagement status reporting,monthly_operating_cost_usd,200.31
+Automation opportunities,#2 Engagement status reporting,monthly_hours_saved_expected,49.48
+Automation opportunities,#2 Engagement status reporting,annual_productivity_value_usd_expected,56402.64
+Automation opportunities,#2 Engagement status reporting,annual_cash_savings_usd_expected,11280.53
+Automation opportunities,#2 Engagement status reporting,payback_months_expected,4.09
+Automation opportunities,#2 Engagement status reporting,risk_level,Low
+Automation opportunities,#2 Engagement status reporting,risks,Data quality issues propagate faster; Misleading AI narratives
+Automation opportunities,#2 Engagement status reporting,human_oversight,Report owner signs off narrative sections; data quality checks before publish.
+Automation opportunities,#2 Engagement status reporting,implementation_weeks,7
+Automation opportunities,#3 Meeting scheduling,department,Operations
+Automation opportunities,#3 Meeting scheduling,priority_score,71.0
+Automation opportunities,#3 Meeting scheduling,quadrant,Fill-in
+Automation opportunities,#3 Meeting scheduling,problem,"Coordinators spend time matching calendars, resources and bookings. Context: Assistants coordinate client meetings across partner calendars."
+Automation opportunities,#3 Meeting scheduling,recommended_solution,Automated scheduling with constraint rules and self-service booking.
+Automation opportunities,#3 Meeting scheduling,recommended_tools,Scheduling platform; Calendar APIs; n8n
+Automation opportunities,#3 Meeting scheduling,complexity,Low
+Automation opportunities,#3 Meeting scheduling,implementation_cost_usd,6500.0
+Automation opportunities,#3 Meeting scheduling,monthly_operating_cost_usd,109.02
+Automation opportunities,#3 Meeting scheduling,monthly_hours_saved_expected,44.52
+Automation opportunities,#3 Meeting scheduling,annual_productivity_value_usd_expected,24042.27
+Automation opportunities,#3 Meeting scheduling,annual_cash_savings_usd_expected,4808.45
+Automation opportunities,#3 Meeting scheduling,payback_months_expected,3.43
+Automation opportunities,#3 Meeting scheduling,risk_level,Low
+Automation opportunities,#3 Meeting scheduling,risks,"Edge cases (VIPs, exceptions) handled poorly"
+Automation opportunities,#3 Meeting scheduling,human_oversight,Coordinator handles exceptions; monthly rule review.
+Automation opportunities,#3 Meeting scheduling,implementation_weeks,4
+Automation opportunities,#4 Client document request follow-ups,department,Operations
+Automation opportunities,#4 Client document request follow-ups,priority_score,66.1
+Automation opportunities,#4 Client document request follow-ups,quadrant,Fill-in
+Automation opportunities,#4 Client document request follow-ups,problem,"Status updates, follow-ups and internal notifications are written and sent manually. Context: Staff email and call clients to chase missing tax and audit documents."
+Automation opportunities,#4 Client document request follow-ups,recommended_solution,Event-driven notifications and AI-drafted messages with templates; humans approve external messages.
+Automation opportunities,#4 Client document request follow-ups,recommended_tools,n8n; Email/Chat APIs; Template engine; LLM drafting
+Automation opportunities,#4 Client document request follow-ups,complexity,Low
+Automation opportunities,#4 Client document request follow-ups,implementation_cost_usd,7000.0
+Automation opportunities,#4 Client document request follow-ups,monthly_operating_cost_usd,100.37
+Automation opportunities,#4 Client document request follow-ups,monthly_hours_saved_expected,37.81
+Automation opportunities,#4 Client document request follow-ups,annual_productivity_value_usd_expected,21776.67
+Automation opportunities,#4 Client document request follow-ups,annual_cash_savings_usd_expected,4355.33
+Automation opportunities,#4 Client document request follow-ups,payback_months_expected,4.08
+Automation opportunities,#4 Client document request follow-ups,risk_level,Low
+Automation opportunities,#4 Client document request follow-ups,risks,Wrong recipient or tone; Notification fatigue; Output can reach customers or the public
+Automation opportunities,#4 Client document request follow-ups,human_oversight,Approval required for external or sensitive messages.
+Automation opportunities,#4 Client document request follow-ups,implementation_weeks,4
+Automation opportunities,#5 Expense report approvals,department,Finance
+Automation opportunities,#5 Expense report approvals,priority_score,61.5
+Automation opportunities,#5 Expense report approvals,quadrant,Fill-in
+Automation opportunities,#5 Expense report approvals,problem,"Approvals travel by email, causing delays and poor audit trails. Context: Expense claims are emailed with receipts and approved by managers."
+Automation opportunities,#5 Expense report approvals,recommended_solution,"Rules-based workflow automation with routing, SLAs, reminders and a full audit trail; humans keep the decision."
+Automation opportunities,#5 Expense report approvals,recommended_tools,n8n; Workflow / BPM tool; E-signature; Identity provider (SSO)
+Automation opportunities,#5 Expense report approvals,complexity,Low-Medium
+Automation opportunities,#5 Expense report approvals,implementation_cost_usd,13000.0
+Automation opportunities,#5 Expense report approvals,monthly_operating_cost_usd,157.23
+Automation opportunities,#5 Expense report approvals,monthly_hours_saved_expected,36.63
+Automation opportunities,#5 Expense report approvals,annual_productivity_value_usd_expected,24177.12
+Automation opportunities,#5 Expense report approvals,annual_cash_savings_usd_expected,4835.42
+Automation opportunities,#5 Expense report approvals,payback_months_expected,7.0
+Automation opportunities,#5 Expense report approvals,risk_level,Low
+Automation opportunities,#5 Expense report approvals,risks,Over-automation of decisions that need judgement; Segregation-of-duties gaps
+Automation opportunities,#5 Expense report approvals,human_oversight,Automation routes and reminds only; approvers remain accountable for every decision.
+Automation opportunities,#5 Expense report approvals,implementation_weeks,4
+Automation opportunities,#6 Timesheet-to-invoice billing,department,Finance
+Automation opportunities,#6 Timesheet-to-invoice billing,priority_score,49.8
+Automation opportunities,#6 Timesheet-to-invoice billing,quadrant,Strategic project
+Automation opportunities,#6 Timesheet-to-invoice billing,problem,"Finance teams match transactions across bank, ERP and spreadsheets by hand. Context: Billing team reconciles timesheets with engagement budgets and prepares invoices in Xero."
+Automation opportunities,#6 Timesheet-to-invoice billing,recommended_solution,Rules-plus-ML matching engine with exception queues and auditable match logs.
+Automation opportunities,#6 Timesheet-to-invoice billing,recommended_tools,Reconciliation module / scripts; ERP & bank feed APIs; n8n; Anomaly detection
+Automation opportunities,#6 Timesheet-to-invoice billing,complexity,High
+Automation opportunities,#6 Timesheet-to-invoice billing,implementation_cost_usd,30475.0
+Automation opportunities,#6 Timesheet-to-invoice billing,monthly_operating_cost_usd,259.4
+Automation opportunities,#6 Timesheet-to-invoice billing,monthly_hours_saved_expected,66.71
+Automation opportunities,#6 Timesheet-to-invoice billing,annual_productivity_value_usd_expected,44030.45
+Automation opportunities,#6 Timesheet-to-invoice billing,annual_cash_savings_usd_expected,8806.09
+Automation opportunities,#6 Timesheet-to-invoice billing,payback_months_expected,8.94
+Automation opportunities,#6 Timesheet-to-invoice billing,risk_level,Medium
+Automation opportunities,#6 Timesheet-to-invoice billing,risks,Incorrect auto-matches affecting financial statements; Audit/SOX control impact; Processes sensitive or regulated data; High implementation complexity
+Automation opportunities,#6 Timesheet-to-invoice billing,human_oversight,Controller approval of rule changes; exception review; auditor walkthrough of controls.
+Automation opportunities,#6 Timesheet-to-invoice billing,implementation_weeks,9
+Automation opportunities,#7 Client onboarding & KYC checks,department,Operations
+Automation opportunities,#7 Client onboarding & KYC checks,priority_score,47.6
+Automation opportunities,#7 Client onboarding & KYC checks,quadrant,Strategic project
+Automation opportunities,#7 Client onboarding & KYC checks,problem,"Employee or customer onboarding involves many manual, multi-system steps. Context: Collecting ID, engagement letters and conflict checks for new clients."
+Automation opportunities,#7 Client onboarding & KYC checks,recommended_solution,"Orchestrated onboarding workflow with checklists, account provisioning and document collection."
+Automation opportunities,#7 Client onboarding & KYC checks,recommended_tools,HRIS / CRM; n8n orchestration; E-signature; Identity provider
+Automation opportunities,#7 Client onboarding & KYC checks,complexity,High
+Automation opportunities,#7 Client onboarding & KYC checks,implementation_cost_usd,22425.0
+Automation opportunities,#7 Client onboarding & KYC checks,monthly_operating_cost_usd,201.08
+Automation opportunities,#7 Client onboarding & KYC checks,monthly_hours_saved_expected,45.1
+Automation opportunities,#7 Client onboarding & KYC checks,annual_productivity_value_usd_expected,37884.67
+Automation opportunities,#7 Client onboarding & KYC checks,annual_cash_savings_usd_expected,7576.93
+Automation opportunities,#7 Client onboarding & KYC checks,payback_months_expected,7.59
+Automation opportunities,#7 Client onboarding & KYC checks,risk_level,Medium
+Automation opportunities,#7 Client onboarding & KYC checks,risks,Incomplete provisioning; Personal data handling; Processes sensitive or regulated data; High implementation complexity
+Automation opportunities,#7 Client onboarding & KYC checks,human_oversight,HR/account owner verifies completion; personal data access logged.
+Automation opportunities,#7 Client onboarding & KYC checks,implementation_weeks,8
+Automation opportunities,#8 IT access requests,department,IT
+Automation opportunities,#8 IT access requests,priority_score,36.8
+Automation opportunities,#8 IT access requests,quadrant,Fill-in
+Automation opportunities,#8 IT access requests,problem,IT staff handle repetitive tickets such as password resets and access requests. Context: Access to client folders and apps is requested and granted manually.
+Automation opportunities,#8 IT access requests,recommended_solution,Self-service portal with automated fulfilment for standard requests and AI triage of tickets.
+Automation opportunities,#8 IT access requests,recommended_tools,ITSM platform; Identity provider APIs; n8n; LLM ticket triage
+Automation opportunities,#8 IT access requests,complexity,Low-Medium
+Automation opportunities,#8 IT access requests,implementation_cost_usd,15000.0
+Automation opportunities,#8 IT access requests,monthly_operating_cost_usd,202.42
+Automation opportunities,#8 IT access requests,monthly_hours_saved_expected,10.33
+Automation opportunities,#8 IT access requests,annual_productivity_value_usd_expected,7440.05
+Automation opportunities,#8 IT access requests,annual_cash_savings_usd_expected,1488.01
+Automation opportunities,#8 IT access requests,payback_months_expected,35.92
+Automation opportunities,#8 IT access requests,risk_level,Low
+Automation opportunities,#8 IT access requests,risks,Privilege escalation through automated access grants
+Automation opportunities,#8 IT access requests,human_oversight,Access grants above baseline require manager approval.
+Automation opportunities,#8 IT access requests,implementation_weeks,5
+Financial projections,Portfolio - conservative,Annual hours released (h),2177.78
+Financial projections,Portfolio - conservative,FTE equivalent (FTE),1.24
+Financial projections,Portfolio - conservative,Annual productivity value (capacity) (USD),148191.49
+Financial projections,Portfolio - conservative,Annual cash savings (estimated) (USD),29638.3
+Financial projections,Portfolio - conservative,Implementation cost (USD),148500.0
+Financial projections,Portfolio - conservative,Annual operating cost (USD),20729.02
+Financial projections,Portfolio - conservative,Annual net benefit (USD),127462.46
+Financial projections,Portfolio - conservative,Annual net cash benefit (USD),8909.27
+Financial projections,Portfolio - conservative,Payback period (months),13.98
+Financial projections,Portfolio - conservative,First-year ROI (%),-14.17
+Financial projections,Portfolio - conservative,Three-year ROI (%),157.5
+Financial projections,Portfolio - expected,Annual hours released (h),4099.86
+Financial projections,Portfolio - expected,FTE equivalent (FTE),2.33
+Financial projections,Portfolio - expected,Annual productivity value (capacity) (USD),283168.91
+Financial projections,Portfolio - expected,Annual cash savings (estimated) (USD),56633.77
+Financial projections,Portfolio - expected,Implementation cost (USD),118800.0
+Financial projections,Portfolio - expected,Annual operating cost (USD),16583.22
+Financial projections,Portfolio - expected,Annual net benefit (USD),266585.69
+Financial projections,Portfolio - expected,Annual net cash benefit (USD),40050.55
+Financial projections,Portfolio - expected,Payback period (months),5.35
+Financial projections,Portfolio - expected,First-year ROI (%),124.4
+Financial projections,Portfolio - expected,Three-year ROI (%),573.2
+Financial projections,Portfolio - optimistic,Annual hours released (h),6170.15
+Financial projections,Portfolio - optimistic,FTE equivalent (FTE),3.51
+Financial projections,Portfolio - optimistic,Annual productivity value (capacity) (USD),429212.64
+Financial projections,Portfolio - optimistic,Annual cash savings (estimated) (USD),85842.53
+Financial projections,Portfolio - optimistic,Implementation cost (USD),106920.0
+Financial projections,Portfolio - optimistic,Annual operating cost (USD),14924.9
+Financial projections,Portfolio - optimistic,Annual net benefit (USD),414287.75
+Financial projections,Portfolio - optimistic,Annual net cash benefit (USD),70917.64
+Financial projections,Portfolio - optimistic,Payback period (months),3.1
+Financial projections,Portfolio - optimistic,First-year ROI (%),287.47
+Financial projections,Portfolio - optimistic,Three-year ROI (%),1062.42
+Financial projections,Proposal drafting - conservative,monthly_hours_saved,23.89
+Financial projections,Proposal drafting - conservative,annual_productivity_value,31534.27
+Financial projections,Proposal drafting - conservative,annual_cash_savings,6306.85
+Financial projections,Proposal drafting - conservative,implementation_cost,7500.0
+Financial projections,Proposal drafting - conservative,annual_net_benefit,29252.77
+Financial projections,Proposal drafting - conservative,payback_months,3.08
+Financial projections,Proposal drafting - conservative,roi_pct,290.04
+Financial projections,Proposal drafting - expected,monthly_hours_saved,51.07
+Financial projections,Proposal drafting - expected,annual_productivity_value,67415.04
+Financial projections,Proposal drafting - expected,annual_cash_savings,13483.01
+Financial projections,Proposal drafting - expected,implementation_cost,6000.0
+Financial projections,Proposal drafting - expected,annual_net_benefit,65589.84
+Financial projections,Proposal drafting - expected,payback_months,1.1
+Financial projections,Proposal drafting - expected,roi_pct,993.16
+Financial projections,Proposal drafting - optimistic,monthly_hours_saved,83.31
+Financial projections,Proposal drafting - optimistic,annual_productivity_value,109970.78
+Financial projections,Proposal drafting - optimistic,annual_cash_savings,21994.16
+Financial projections,Proposal drafting - optimistic,implementation_cost,5400.0
+Financial projections,Proposal drafting - optimistic,annual_net_benefit,108328.1
+Financial projections,Proposal drafting - optimistic,payback_months,0.6
+Financial projections,Proposal drafting - optimistic,roi_pct,1906.08
+Financial projections,Engagement status reporting - conservative,monthly_hours_saved,26.5
+Financial projections,Engagement status reporting - conservative,annual_productivity_value,30215.7
+Financial projections,Engagement status reporting - conservative,annual_cash_savings,6043.14
+Financial projections,Engagement status reporting - conservative,implementation_cost,23000.0
+Financial projections,Engagement status reporting - conservative,annual_net_benefit,27211.05
+Financial projections,Engagement status reporting - conservative,payback_months,10.14
+Financial projections,Engagement status reporting - conservative,roi_pct,18.31
+Financial projections,Engagement status reporting - expected,monthly_hours_saved,49.48
+Financial projections,Engagement status reporting - expected,annual_productivity_value,56402.64
+Financial projections,Engagement status reporting - expected,annual_cash_savings,11280.53
+Financial projections,Engagement status reporting - expected,implementation_cost,18400.0
+Financial projections,Engagement status reporting - expected,annual_net_benefit,53998.92
+Financial projections,Engagement status reporting - expected,payback_months,4.09
+Financial projections,Engagement status reporting - expected,roi_pct,193.47
+Financial projections,Engagement status reporting - optimistic,monthly_hours_saved,71.3
+Financial projections,Engagement status reporting - optimistic,annual_productivity_value,81280.23
+Financial projections,Engagement status reporting - optimistic,annual_cash_savings,16256.05
+Financial projections,Engagement status reporting - optimistic,implementation_cost,16560.0
+Financial projections,Engagement status reporting - optimistic,annual_net_benefit,79116.89
+Financial projections,Engagement status reporting - optimistic,payback_months,2.51
+Financial projections,Engagement status reporting - optimistic,roi_pct,377.76
+Financial projections,Meeting scheduling - conservative,monthly_hours_saved,25.71
+Financial projections,Meeting scheduling - conservative,annual_productivity_value,13881.78
+Financial projections,Meeting scheduling - conservative,annual_cash_savings,2776.36
+Financial projections,Meeting scheduling - conservative,implementation_cost,8125.0
+Financial projections,Meeting scheduling - conservative,annual_net_benefit,12246.48
+Financial projections,Meeting scheduling - conservative,payback_months,7.96
+Financial projections,Meeting scheduling - conservative,roi_pct,50.73
+Financial projections,Meeting scheduling - expected,monthly_hours_saved,44.52
+Financial projections,Meeting scheduling - expected,annual_productivity_value,24042.27
+Financial projections,Meeting scheduling - expected,annual_cash_savings,4808.45
+Financial projections,Meeting scheduling - expected,implementation_cost,6500.0
+Financial projections,Meeting scheduling - expected,annual_net_benefit,22734.03
+Financial projections,Meeting scheduling - expected,payback_months,3.43
+Financial projections,Meeting scheduling - expected,roi_pct,249.75
+Financial projections,Meeting scheduling - optimistic,monthly_hours_saved,65.12
+Financial projections,Meeting scheduling - optimistic,annual_productivity_value,35167.18
+Financial projections,Meeting scheduling - optimistic,annual_cash_savings,7033.44
+Financial projections,Meeting scheduling - optimistic,implementation_cost,5850.0
+Financial projections,Meeting scheduling - optimistic,annual_net_benefit,33989.76
+Financial projections,Meeting scheduling - optimistic,payback_months,2.07
+Financial projections,Meeting scheduling - optimistic,roi_pct,481.02
+Financial projections,Client document request follow-ups - conservative,monthly_hours_saved,20.64
+Financial projections,Client document request follow-ups - conservative,annual_productivity_value,11889.56
+Financial projections,Client document request follow-ups - conservative,annual_cash_savings,2377.91
+Financial projections,Client document request follow-ups - conservative,implementation_cost,8750.0
+Financial projections,Client document request follow-ups - conservative,annual_net_benefit,10384.01
+Financial projections,Client document request follow-ups - conservative,payback_months,10.11
+Financial projections,Client document request follow-ups - conservative,roi_pct,18.67
+Financial projections,Client document request follow-ups - expected,monthly_hours_saved,37.81
+Financial projections,Client document request follow-ups - expected,annual_productivity_value,21776.67
+Financial projections,Client document request follow-ups - expected,annual_cash_savings,4355.33
+Financial projections,Client document request follow-ups - expected,implementation_cost,7000.0
+Financial projections,Client document request follow-ups - expected,annual_net_benefit,20572.23
+Financial projections,Client document request follow-ups - expected,payback_months,4.08
+Financial projections,Client document request follow-ups - expected,roi_pct,193.89
+Financial projections,Client document request follow-ups - optimistic,monthly_hours_saved,57.19
+Financial projections,Client document request follow-ups - optimistic,annual_productivity_value,32943.99
+Financial projections,Client document request follow-ups - optimistic,annual_cash_savings,6588.8
+Financial projections,Client document request follow-ups - optimistic,implementation_cost,6300.0
+Financial projections,Client document request follow-ups - optimistic,annual_net_benefit,31860.0
+Financial projections,Client document request follow-ups - optimistic,payback_months,2.37
+Financial projections,Client document request follow-ups - optimistic,roi_pct,405.71
+Financial projections,Expense report approvals - conservative,monthly_hours_saved,19.2
+Financial projections,Expense report approvals - conservative,annual_productivity_value,12673.9
+Financial projections,Expense report approvals - conservative,annual_cash_savings,2534.78
+Financial projections,Expense report approvals - conservative,implementation_cost,16250.0
+Financial projections,Expense report approvals - conservative,annual_net_benefit,10315.45
+Financial projections,Expense report approvals - conservative,payback_months,18.9
+Financial projections,Expense report approvals - conservative,roi_pct,-36.52
+Financial projections,Expense report approvals - expected,monthly_hours_saved,36.63
+Financial projections,Expense report approvals - expected,annual_productivity_value,24177.12
+Financial projections,Expense report approvals - expected,annual_cash_savings,4835.42
+Financial projections,Expense report approvals - expected,implementation_cost,13000.0
+Financial projections,Expense report approvals - expected,annual_net_benefit,22290.36
+Financial projections,Expense report approvals - expected,payback_months,7.0
+Financial projections,Expense report approvals - expected,roi_pct,71.46
+Financial projections,Expense report approvals - optimistic,monthly_hours_saved,56.5
+Financial projections,Expense report approvals - optimistic,annual_productivity_value,37293.21
+Financial projections,Expense report approvals - optimistic,annual_cash_savings,7458.64
+Financial projections,Expense report approvals - optimistic,implementation_cost,11700.0
+Financial projections,Expense report approvals - optimistic,annual_net_benefit,35595.12
+Financial projections,Expense report approvals - optimistic,payback_months,3.94
+Financial projections,Expense report approvals - optimistic,roi_pct,204.23
+Financial projections,Timesheet-to-invoice billing - conservative,monthly_hours_saved,35.74
+Financial projections,Timesheet-to-invoice billing - conservative,annual_productivity_value,23587.74
+Financial projections,Timesheet-to-invoice billing - conservative,annual_cash_savings,4717.55
+Financial projections,Timesheet-to-invoice billing - conservative,implementation_cost,38093.75
+Financial projections,Timesheet-to-invoice billing - conservative,annual_net_benefit,19696.66
+Financial projections,Timesheet-to-invoice billing - conservative,payback_months,23.21
+Financial projections,Timesheet-to-invoice billing - conservative,roi_pct,-48.29
+Financial projections,Timesheet-to-invoice billing - expected,monthly_hours_saved,66.71
+Financial projections,Timesheet-to-invoice billing - expected,annual_productivity_value,44030.45
+Financial projections,Timesheet-to-invoice billing - expected,annual_cash_savings,8806.09
+Financial projections,Timesheet-to-invoice billing - expected,implementation_cost,30475.0
+Financial projections,Timesheet-to-invoice billing - expected,annual_net_benefit,40917.59
+Financial projections,Timesheet-to-invoice billing - expected,payback_months,8.94
+Financial projections,Timesheet-to-invoice billing - expected,roi_pct,34.27
+Financial projections,Timesheet-to-invoice billing - optimistic,monthly_hours_saved,96.14
+Financial projections,Timesheet-to-invoice billing - optimistic,annual_productivity_value,63451.02
+Financial projections,Timesheet-to-invoice billing - optimistic,annual_cash_savings,12690.2
+Financial projections,Timesheet-to-invoice billing - optimistic,implementation_cost,27427.5
+Financial projections,Timesheet-to-invoice billing - optimistic,annual_net_benefit,60649.45
+Financial projections,Timesheet-to-invoice billing - optimistic,payback_months,5.43
+Financial projections,Timesheet-to-invoice billing - optimistic,roi_pct,121.13
+Financial projections,Client onboarding & KYC checks - conservative,monthly_hours_saved,24.62
+Financial projections,Client onboarding & KYC checks - conservative,annual_productivity_value,20684.16
+Financial projections,Client onboarding & KYC checks - conservative,annual_cash_savings,4136.83
+Financial projections,Client onboarding & KYC checks - conservative,implementation_cost,28031.25
+Financial projections,Client onboarding & KYC checks - conservative,annual_net_benefit,17667.96
+Financial projections,Client onboarding & KYC checks - conservative,payback_months,19.04
+Financial projections,Client onboarding & KYC checks - conservative,roi_pct,-36.97
+Financial projections,Client onboarding & KYC checks - expected,monthly_hours_saved,45.1
+Financial projections,Client onboarding & KYC checks - expected,annual_productivity_value,37884.67
+Financial projections,Client onboarding & KYC checks - expected,annual_cash_savings,7576.93
+Financial projections,Client onboarding & KYC checks - expected,implementation_cost,22425.0
+Financial projections,Client onboarding & KYC checks - expected,annual_net_benefit,35471.71
+Financial projections,Client onboarding & KYC checks - expected,payback_months,7.59
+Financial projections,Client onboarding & KYC checks - expected,roi_pct,58.18
+Financial projections,Client onboarding & KYC checks - optimistic,monthly_hours_saved,68.23
+Financial projections,Client onboarding & KYC checks - optimistic,annual_productivity_value,57312.36
+Financial projections,Client onboarding & KYC checks - optimistic,annual_cash_savings,11462.47
+Financial projections,Client onboarding & KYC checks - optimistic,implementation_cost,20182.5
+Financial projections,Client onboarding & KYC checks - optimistic,annual_net_benefit,55140.7
+Financial projections,Client onboarding & KYC checks - optimistic,payback_months,4.39
+Financial projections,Client onboarding & KYC checks - optimistic,roi_pct,173.21
+Financial projections,IT access requests - conservative,monthly_hours_saved,5.17
+Financial projections,IT access requests - conservative,annual_productivity_value,3724.38
+Financial projections,IT access requests - conservative,annual_cash_savings,744.88
+Financial projections,IT access requests - conservative,implementation_cost,18750.0
+Financial projections,IT access requests - conservative,annual_net_benefit,688.08
+Financial projections,IT access requests - conservative,payback_months,327.0
+Financial projections,IT access requests - conservative,roi_pct,-96.33
+Financial projections,IT access requests - expected,monthly_hours_saved,10.33
+Financial projections,IT access requests - expected,annual_productivity_value,7440.05
+Financial projections,IT access requests - expected,annual_cash_savings,1488.01
+Financial projections,IT access requests - expected,implementation_cost,15000.0
+Financial projections,IT access requests - expected,annual_net_benefit,5011.01
+Financial projections,IT access requests - expected,payback_months,35.92
+Financial projections,IT access requests - expected,roi_pct,-66.59
+Financial projections,IT access requests - optimistic,monthly_hours_saved,16.38
+Financial projections,IT access requests - optimistic,annual_productivity_value,11793.87
+Financial projections,IT access requests - optimistic,annual_cash_savings,2358.77
+Financial projections,IT access requests - optimistic,implementation_cost,13500.0
+Financial projections,IT access requests - optimistic,annual_net_benefit,9607.73
+Financial projections,IT access requests - optimistic,payback_months,16.86
+Financial projections,IT access requests - optimistic,roi_pct,-28.83
+Risk assessment,Overall,level,Medium (average 3.44/5)
+Risk assessment,Data privacy,level,5/5 Very High
+Risk assessment,Data privacy,rationale,Personal data handled: yes; privacy regimes: PIPEDA.
+Risk assessment,Data privacy,mitigations,Data minimisation and field-level redaction before any model call; Data processing agreements with AI vendors; Retention limits and access logging
+Risk assessment,Data privacy,owner,Data Protection Officer / Privacy lead
+Risk assessment,Security risks,level,4/5 High
+Risk assessment,Security risks,rationale,"Each new integration adds credentials, API surface and automation privileges."
+Risk assessment,Security risks,mitigations,Least-privilege service accounts and secret vault; Security review per integration; Audit logs on automated actions
+Risk assessment,Security risks,owner,CISO / IT Security
+Risk assessment,AI hallucination risks,level,4/5 High
+Risk assessment,AI hallucination risks,rationale,4 opportunities rely on generative AI; 2 produce customer- or public-facing output.
+Risk assessment,AI hallucination risks,mitigations,Retrieval from approved sources only (RAG); Structured outputs with schema validation; Human approval for external content; Deterministic calculations for all financial figures
+Risk assessment,AI hallucination risks,owner,AI Product Owner
+Risk assessment,Regulatory considerations,level,2/5 Low
+Risk assessment,Regulatory considerations,rationale,"Declared frameworks: PIPEDA, SOC 2. This is not legal advice."
+Risk assessment,Regulatory considerations,mitigations,Legal/compliance review before production; Maintain AI system inventory and impact assessments; Document model and data lineage
+Risk assessment,Regulatory considerations,owner,Legal & Compliance
+Risk assessment,Human oversight,level,2/5 Low
+Risk assessment,Human oversight,rationale,0 high-risk opportunities require mandatory human-in-the-loop controls.
+Risk assessment,Human oversight,mitigations,Human-in-the-loop review queues with confidence thresholds; Clear escalation paths; Approval gates for consequential actions (implemented in this app for workflow dispatch)
+Risk assessment,Human oversight,owner,Process owners
+Risk assessment,Vendor dependency,level,4/5 High
+Risk assessment,Vendor dependency,rationale,25 distinct tool types recommended.
+Risk assessment,Vendor dependency,mitigations,OpenAI-compatible abstraction to switch model providers; Prefer open/portable automation (n8n self-hosted); Exit clauses and data export rights
+Risk assessment,Vendor dependency,owner,Procurement / Enterprise Architecture
+Risk assessment,Operational resilience,level,3/5 Medium
+Risk assessment,Operational resilience,rationale,Automations become part of critical paths; failures must degrade gracefully to manual processing.
+Risk assessment,Operational resilience,mitigations,Documented manual fallback procedures; Monitoring and alerting on workflow failures; Staged rollout with rollback plan
+Risk assessment,Operational resilience,owner,Operations / IT
+Risk assessment,Data quality,level,3/5 Medium
+Risk assessment,Data quality,rationale,Self-assessed data availability: 3/5.
+Risk assessment,Data quality,mitigations,Data quality checks at ingestion; Master data ownership; Measure baseline error rates before automation
+Risk assessment,Data quality,owner,Data owners
+Risk assessment,Employee adoption readiness,level,4/5 High
+Risk assessment,Employee adoption readiness,rationale,Technology readiness 3/5; 8 processes affected.
+Risk assessment,Employee adoption readiness,mitigations,"Involve process staff in design; Training and change champions; Communicate that released capacity is redeployed, measured transparently"
+Risk assessment,Employee adoption readiness,owner,HR / Change management
+Risk assessment,Required control,control,No AI-generated financial estimate replaces deterministic calculations without review
+Risk assessment,Required control,control,Consequential automated actions require recorded human approval
+Risk assessment,Required control,control,Prompt-injection screening of all free-text inputs sent to AI models
+Risk assessment,Required control,control,"Secrets kept in environment variables / vault, never in code"
+Recommended technology stack,n8n,category,Workflow orchestration
+Recommended technology stack,n8n,used_by_opportunities,Meeting scheduling; Client document request follow-ups; Expense report approvals; Timesheet-to-invoice billing; IT access requests
+Recommended technology stack,n8n,departments,Finance; IT; Operations
+Recommended technology stack,E-signature,category,Integration / application
+Recommended technology stack,E-signature,used_by_opportunities,Expense report approvals; Client onboarding & KYC checks
+Recommended technology stack,E-signature,departments,Finance; Operations
+Recommended technology stack,Anomaly detection,category,Integration / application
+Recommended technology stack,Anomaly detection,used_by_opportunities,Timesheet-to-invoice billing
+Recommended technology stack,Anomaly detection,departments,Finance
+Recommended technology stack,BI dashboard,category,Integration / application
+Recommended technology stack,BI dashboard,used_by_opportunities,Engagement status reporting
+Recommended technology stack,BI dashboard,departments,Executive Management
+Recommended technology stack,Brand style guide prompts,category,Integration / application
+Recommended technology stack,Brand style guide prompts,used_by_opportunities,Proposal drafting
+Recommended technology stack,Brand style guide prompts,departments,Sales
+Recommended technology stack,CMS integration,category,Integration / application
+Recommended technology stack,CMS integration,used_by_opportunities,Proposal drafting
+Recommended technology stack,CMS integration,departments,Sales
+Recommended technology stack,Calendar APIs,category,Integration / application
+Recommended technology stack,Calendar APIs,used_by_opportunities,Meeting scheduling
+Recommended technology stack,Calendar APIs,departments,Operations
+Recommended technology stack,Data warehouse / SQL,category,Integration / application
+Recommended technology stack,Data warehouse / SQL,used_by_opportunities,Engagement status reporting
+Recommended technology stack,Data warehouse / SQL,departments,Executive Management
+Recommended technology stack,ERP & bank feed APIs,category,Integration / application
+Recommended technology stack,ERP & bank feed APIs,used_by_opportunities,Timesheet-to-invoice billing
+Recommended technology stack,ERP & bank feed APIs,departments,Finance
+Recommended technology stack,Email/Chat APIs,category,Integration / application
+Recommended technology stack,Email/Chat APIs,used_by_opportunities,Client document request follow-ups
+Recommended technology stack,Email/Chat APIs,departments,Operations
+Recommended technology stack,HRIS / CRM,category,Integration / application
+Recommended technology stack,HRIS / CRM,used_by_opportunities,Client onboarding & KYC checks
+Recommended technology stack,HRIS / CRM,departments,Operations
+Recommended technology stack,ITSM platform,category,Integration / application
+Recommended technology stack,ITSM platform,used_by_opportunities,IT access requests
+Recommended technology stack,ITSM platform,departments,IT
+Recommended technology stack,Identity provider,category,Integration / application
+Recommended technology stack,Identity provider,used_by_opportunities,Client onboarding & KYC checks
+Recommended technology stack,Identity provider,departments,Operations
+Recommended technology stack,Identity provider (SSO),category,Integration / application
+Recommended technology stack,Identity provider (SSO),used_by_opportunities,Expense report approvals
+Recommended technology stack,Identity provider (SSO),departments,Finance
+Recommended technology stack,Identity provider APIs,category,Integration / application
+Recommended technology stack,Identity provider APIs,used_by_opportunities,IT access requests
+Recommended technology stack,Identity provider APIs,departments,IT
+Recommended technology stack,LLM drafting,category,Generative AI
+Recommended technology stack,LLM drafting,used_by_opportunities,Client document request follow-ups
+Recommended technology stack,LLM drafting,departments,Operations
+Recommended technology stack,LLM summary (draft only),category,Generative AI
+Recommended technology stack,LLM summary (draft only),used_by_opportunities,Engagement status reporting
+Recommended technology stack,LLM summary (draft only),departments,Executive Management
+Recommended technology stack,LLM ticket triage,category,Generative AI
+Recommended technology stack,LLM ticket triage,used_by_opportunities,IT access requests
+Recommended technology stack,LLM ticket triage,departments,IT
+Recommended technology stack,OpenAI-compatible LLM,category,Generative AI
+Recommended technology stack,OpenAI-compatible LLM,used_by_opportunities,Proposal drafting
+Recommended technology stack,OpenAI-compatible LLM,departments,Sales
+Recommended technology stack,Reconciliation module / scripts,category,Integration / application
+Recommended technology stack,Reconciliation module / scripts,used_by_opportunities,Timesheet-to-invoice billing
+Recommended technology stack,Reconciliation module / scripts,departments,Finance
+Recommended technology stack,Scheduling platform,category,Integration / application
+Recommended technology stack,Scheduling platform,used_by_opportunities,Meeting scheduling
+Recommended technology stack,Scheduling platform,departments,Operations
+Recommended technology stack,Template engine,category,Integration / application
+Recommended technology stack,Template engine,used_by_opportunities,Client document request follow-ups
+Recommended technology stack,Template engine,departments,Operations
+Recommended technology stack,Workflow / BPM tool,category,Integration / application
+Recommended technology stack,Workflow / BPM tool,used_by_opportunities,Expense report approvals
+Recommended technology stack,Workflow / BPM tool,departments,Finance
+Recommended technology stack,n8n orchestration,category,Workflow orchestration
+Recommended technology stack,n8n orchestration,used_by_opportunities,Client onboarding & KYC checks
+Recommended technology stack,n8n orchestration,departments,Operations
+Recommended technology stack,n8n scheduled workflows,category,Workflow orchestration
+Recommended technology stack,n8n scheduled workflows,used_by_opportunities,Engagement status reporting
+Recommended technology stack,n8n scheduled workflows,departments,Executive Management
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",estimated_weeks,3
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",responsible_roles,Executive sponsor; Solution architect; CISO
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",resources,"1 solution architect, 1 automation engineer (part-time), security reviewer"
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",dependencies,
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",milestones,AI usage policy approved -> n8n / integration platform provisioned -> Baseline metrics captured
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",success_metrics,Baseline hours and error rates recorded for every in-scope process
+Transformation roadmap,Quick wins (weeks 1-4): Proposal drafting — content creation automation,estimated_weeks,4
+Transformation roadmap,Quick wins (weeks 1-4): Proposal drafting — content creation automation,responsible_roles,Automation engineer; Process owner
+Transformation roadmap,Quick wins (weeks 1-4): Proposal drafting — content creation automation,resources,"Automation engineer, Process owner"
+Transformation roadmap,Quick wins (weeks 1-4): Proposal drafting — content creation automation,dependencies,"Foundation: governance, data access & automation platform"
+Transformation roadmap,Quick wins (weeks 1-4): Proposal drafting — content creation automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,Quick wins (weeks 1-4): Proposal drafting — content creation automation,success_metrics,Monthly hours on process reduced by >= 51 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 30 days: Meeting scheduling — scheduling automation,estimated_weeks,4
+Transformation roadmap,First 30 days: Meeting scheduling — scheduling automation,responsible_roles,Automation engineer; Process owner
+Transformation roadmap,First 30 days: Meeting scheduling — scheduling automation,resources,"Automation engineer, Process owner"
+Transformation roadmap,First 30 days: Meeting scheduling — scheduling automation,dependencies,"Foundation: governance, data access & automation platform"
+Transformation roadmap,First 30 days: Meeting scheduling — scheduling automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 30 days: Meeting scheduling — scheduling automation,success_metrics,Monthly hours on process reduced by >= 45 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 30 days: Client document request follow-ups — communication automation,estimated_weeks,4
+Transformation roadmap,First 30 days: Client document request follow-ups — communication automation,responsible_roles,Automation engineer; Process owner
+Transformation roadmap,First 30 days: Client document request follow-ups — communication automation,resources,"Automation engineer, Process owner"
+Transformation roadmap,First 30 days: Client document request follow-ups — communication automation,dependencies,"Foundation: governance, data access & automation platform"
+Transformation roadmap,First 30 days: Client document request follow-ups — communication automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 30 days: Client document request follow-ups — communication automation,success_metrics,Monthly hours on process reduced by >= 38 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 30 days: Expense report approvals — approval workflow automation,estimated_weeks,4
+Transformation roadmap,First 30 days: Expense report approvals — approval workflow automation,responsible_roles,Automation engineer; Process owner; Business analyst
+Transformation roadmap,First 30 days: Expense report approvals — approval workflow automation,resources,"Automation engineer, Process owner, Business analyst"
+Transformation roadmap,First 30 days: Expense report approvals — approval workflow automation,dependencies,"Foundation: governance, data access & automation platform"
+Transformation roadmap,First 30 days: Expense report approvals — approval workflow automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 30 days: Expense report approvals — approval workflow automation,success_metrics,Monthly hours on process reduced by >= 37 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 30 days: IT access requests — it support automation,estimated_weeks,5
+Transformation roadmap,First 30 days: IT access requests — it support automation,responsible_roles,Automation engineer; Process owner; Business analyst
+Transformation roadmap,First 30 days: IT access requests — it support automation,resources,"Automation engineer, Process owner, Business analyst"
+Transformation roadmap,First 30 days: IT access requests — it support automation,dependencies,"Foundation: governance, data access & automation platform"
+Transformation roadmap,First 30 days: IT access requests — it support automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 30 days: IT access requests — it support automation,success_metrics,Monthly hours on process reduced by >= 10 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 90 days: Engagement status reporting — reporting automation,estimated_weeks,7
+Transformation roadmap,First 90 days: Engagement status reporting — reporting automation,responsible_roles,Solution architect; Automation engineer; Process owner
+Transformation roadmap,First 90 days: Engagement status reporting — reporting automation,resources,"Solution architect, Automation engineer, Process owner, Data analyst"
+Transformation roadmap,First 90 days: Engagement status reporting — reporting automation,dependencies,"Foundation: governance, data access & automation platform; API access to: Data warehouse / SQL, LLM summary (draft only)"
+Transformation roadmap,First 90 days: Engagement status reporting — reporting automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 90 days: Engagement status reporting — reporting automation,success_metrics,Monthly hours on process reduced by >= 49 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,Six-month implementation: Timesheet-to-invoice billing — reconciliation automation,estimated_weeks,9
+Transformation roadmap,Six-month implementation: Timesheet-to-invoice billing — reconciliation automation,responsible_roles,Solution architect; 2x Automation engineers; Integration developer
+Transformation roadmap,Six-month implementation: Timesheet-to-invoice billing — reconciliation automation,resources,"Solution architect, 2x Automation engineers, Integration developer, Process owner, Security reviewer"
+Transformation roadmap,Six-month implementation: Timesheet-to-invoice billing — reconciliation automation,dependencies,"Foundation: governance, data access & automation platform; API access to: n8n, Anomaly detection"
+Transformation roadmap,Six-month implementation: Timesheet-to-invoice billing — reconciliation automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,Six-month implementation: Timesheet-to-invoice billing — reconciliation automation,success_metrics,Monthly hours on process reduced by >= 67 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,Six-month implementation: Client onboarding & KYC checks — onboarding automation,estimated_weeks,8
+Transformation roadmap,Six-month implementation: Client onboarding & KYC checks — onboarding automation,responsible_roles,Solution architect; 2x Automation engineers; Integration developer
+Transformation roadmap,Six-month implementation: Client onboarding & KYC checks — onboarding automation,resources,"Solution architect, 2x Automation engineers, Integration developer, Process owner, Security reviewer"
+Transformation roadmap,Six-month implementation: Client onboarding & KYC checks — onboarding automation,dependencies,"Foundation: governance, data access & automation platform; API access to: E-signature, Identity provider"
+Transformation roadmap,Six-month implementation: Client onboarding & KYC checks — onboarding automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,Six-month implementation: Client onboarding & KYC checks — onboarding automation,success_metrics,Monthly hours on process reduced by >= 45 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,estimated_weeks,26
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,responsible_roles,Executive sponsor; AI CoE lead; Finance business partner
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,resources,AI centre of excellence (2-4 FTE)
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,dependencies,Results from pilots in earlier phases
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,milestones,Benefits realisation review -> Model/vendor review -> Next-wave process discovery
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,success_metrics,Realised vs estimated benefits reported quarterly
+Assumptions and limitations,Assumption 1,text,All figures are planning estimates calculated from the assessment inputs and the documented rule base (ROI_METHODOLOGY.md); they are not measured outcomes.
+Assumptions and limitations,Assumption 2,text,"Automation rates and cost parameters per process type are planning assumptions, not benchmarks from real deployments."
+Assumptions and limitations,Assumption 3,text,"Scenarios: conservative = low automation rate, 60% adoption, costs x1.25; expected = mid automation rate, 80% adoption, costs x1.0; optimistic = high automation rate, 95% adoption, costs x0.9."
+Assumptions and limitations,Assumption 4,text,"Productivity value = released hours x fully loaded hourly cost (default $65/h); it represents capacity, not cash."
+Assumptions and limitations,Assumption 5,text,Cash savings assume 20% of released capacity is converted into actual spend reduction.
+Assumptions and limitations,Assumption 6,text,"FTE equivalent uses 1,760 working hours per year."
+Assumptions and limitations,Assumption 7,text,"No discounting (NPV/IRR), taxes, inflation, revenue uplift or quality benefits are modelled; error rates are reported as rework hours only."
+Assumptions and limitations,Assumption 8,text,Governance ratings are a structured starting point and not legal or compliance advice.
+Assumptions and limitations,Disclaimer,text,"All figures are planning estimates calculated from the inputs and documented assumptions (ROI_METHODOLOGY.md). Productivity value represents released capacity, not guaranteed cash savings. Results are not measured outcomes."

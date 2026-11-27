@@ -1,0 +1,484 @@
+﻿section,subject,field,value
+Executive summary,BrightCart Home Goods (fictional),Report generated (UTC),2026-11-27 04:14
+Executive summary,BrightCart Home Goods (fictional),Data,"FICTIONAL DEMONSTRATION DATA - simulated inputs, calculated estimates"
+Executive summary,BrightCart Home Goods (fictional),Engine,Deterministic rule-based engine (no AI model used)
+Executive summary,BrightCart Home Goods (fictional),Automation readiness,81.0/100 (High)
+Executive summary,BrightCart Home Goods (fictional),Processes analysed,6
+Executive summary,BrightCart Home Goods (fictional),Opportunities identified (financially justified),6 (6)
+Executive summary,BrightCart Home Goods (fictional),"Annual productivity value (capacity, expected)","$135,436"
+Executive summary,BrightCart Home Goods (fictional),"Annual cash savings (estimated, expected)","$47,403"
+Executive summary,BrightCart Home Goods (fictional),Annual net benefit (expected),"$111,279"
+Executive summary,BrightCart Home Goods (fictional),Implementation cost (expected),"$106,275"
+Executive summary,BrightCart Home Goods (fictional),Payback period (expected),11.5 months
+Executive summary,BrightCart Home Goods (fictional),First-year ROI (expected),5%
+Executive summary,BrightCart Home Goods (fictional),Hours released per year,"4,262 (~2.4 FTE)"
+Executive summary,BrightCart Home Goods (fictional),Overall governance risk,Medium
+Business assessment,Company profile,industry,E-commerce / Online retail
+Business assessment,Company profile,employees,95
+Business assessment,Company profile,revenue_range,10m_50m
+Business assessment,Company profile,technology_readiness,4
+Business assessment,Company profile,data_availability,4
+Business assessment,Company profile,default_hourly_cost,32.0
+Business assessment,Company profile,cash_realization_pct,35.0
+Business assessment,Company profile,handles_personal_data,True
+Business assessment,Company profile,departments,Marketing; Customer Service; Operations; Finance; Sales
+Business assessment,Company profile,existing_systems,Shopify Plus; HubSpot; Gorgias; NetSuite; Slack; Google Workspace; Klaviyo; ShipStation
+Business assessment,Company profile,compliance_requirements,PCI-DSS; GDPR
+Business assessment,Bottleneck,description,Where-is-my-order and return requests flood support after promotions
+Business assessment,Bottleneck,description,Product descriptions for new SKUs take days to write
+Business assessment,Bottleneck,description,Payment processor payouts are reconciled manually
+Business assessment,Process: Order status & returns support,department,Customer Service
+Business assessment,Process: Order status & returns support,category,customer_inquiry
+Business assessment,Process: Order status & returns support,monthly_volume,9206.0
+Business assessment,Process: Order status & returns support,avg_minutes_per_transaction,4.0
+Business assessment,Process: Order status & returns support,hourly_cost,26.0
+Business assessment,Process: Order status & returns support,error_rate_pct,2.0
+Business assessment,Process: Product description writing,department,Marketing
+Business assessment,Process: Product description writing,category,content_creation
+Business assessment,Process: Product description writing,monthly_volume,308.0
+Business assessment,Process: Product description writing,avg_minutes_per_transaction,35.0
+Business assessment,Process: Product description writing,hourly_cost,38.0
+Business assessment,Process: Product description writing,error_rate_pct,0.0
+Business assessment,Process: Payout reconciliation,department,Finance
+Business assessment,Process: Payout reconciliation,category,reconciliation
+Business assessment,Process: Payout reconciliation,monthly_volume,1766.0
+Business assessment,Process: Payout reconciliation,avg_minutes_per_transaction,3.0
+Business assessment,Process: Payout reconciliation,hourly_cost,45.0
+Business assessment,Process: Payout reconciliation,error_rate_pct,2.0
+Business assessment,Process: Wholesale lead routing,department,Sales
+Business assessment,Process: Wholesale lead routing,category,lead_management
+Business assessment,Process: Wholesale lead routing,monthly_volume,160.0
+Business assessment,Process: Wholesale lead routing,avg_minutes_per_transaction,10.0
+Business assessment,Process: Wholesale lead routing,hourly_cost,40.0
+Business assessment,Process: Wholesale lead routing,error_rate_pct,0.0
+Business assessment,Process: Inventory sync & stock alerts,department,Operations
+Business assessment,Process: Inventory sync & stock alerts,category,data_entry
+Business assessment,Process: Inventory sync & stock alerts,monthly_volume,620.0
+Business assessment,Process: Inventory sync & stock alerts,avg_minutes_per_transaction,6.0
+Business assessment,Process: Inventory sync & stock alerts,hourly_cost,30.0
+Business assessment,Process: Inventory sync & stock alerts,error_rate_pct,6.0
+Business assessment,Process: Weekly marketing performance report,department,Marketing
+Business assessment,Process: Weekly marketing performance report,category,reporting
+Business assessment,Process: Weekly marketing performance report,monthly_volume,4.0
+Business assessment,Process: Weekly marketing performance report,avg_minutes_per_transaction,240.0
+Business assessment,Process: Weekly marketing performance report,hourly_cost,42.0
+Business assessment,Process: Weekly marketing performance report,error_rate_pct,1.0
+Automation opportunities,#1 Product description writing,department,Marketing
+Automation opportunities,#1 Product description writing,priority_score,71.4
+Automation opportunities,#1 Product description writing,quadrant,Quick win
+Automation opportunities,#1 Product description writing,problem,"Marketing teams draft routine content (product copy, social posts, newsletters) from scratch. Context: Copywriters write descriptions and SEO metadata for new SKUs."
+Automation opportunities,#1 Product description writing,recommended_solution,"LLM-assisted content drafting with brand guidelines, plagiarism checks and editorial approval."
+Automation opportunities,#1 Product description writing,recommended_tools,OpenAI-compatible LLM; Brand style guide prompts; CMS integration
+Automation opportunities,#1 Product description writing,complexity,Low
+Automation opportunities,#1 Product description writing,implementation_cost_usd,5000.0
+Automation opportunities,#1 Product description writing,monthly_operating_cost_usd,165.4
+Automation opportunities,#1 Product description writing,monthly_hours_saved_expected,57.49
+Automation opportunities,#1 Product description writing,annual_productivity_value_usd_expected,26216.96
+Automation opportunities,#1 Product description writing,annual_cash_savings_usd_expected,9175.94
+Automation opportunities,#1 Product description writing,payback_months_expected,2.48
+Automation opportunities,#1 Product description writing,risk_level,Medium
+Automation opportunities,#1 Product description writing,risks,"Factual errors; IP/copyright concerns; Off-brand tone; Strict compliance scope: GDPR, PCI-DSS; Output can reach customers or the public"
+Automation opportunities,#1 Product description writing,human_oversight,Editor approves every published item.
+Automation opportunities,#1 Product description writing,implementation_weeks,4
+Automation opportunities,#2 Order status & returns support,department,Customer Service
+Automation opportunities,#2 Order status & returns support,priority_score,60.0
+Automation opportunities,#2 Order status & returns support,quadrant,Strategic project
+Automation opportunities,#2 Order status & returns support,problem,Repetitive customer questions consume agent time and slow response times. Context: Agents answer where-is-my-order and return eligibility questions via chat and email.
+Automation opportunities,#2 Order status & returns support,recommended_solution,"Retrieval-augmented AI assistant that drafts answers from an approved knowledge base, with escalation to agents."
+Automation opportunities,#2 Order status & returns support,recommended_tools,Helpdesk integration; RAG over approved knowledge base; OpenAI-compatible LLM; Intent classifier
+Automation opportunities,#2 Order status & returns support,complexity,High
+Automation opportunities,#2 Order status & returns support,implementation_cost_usd,31050.0
+Automation opportunities,#2 Order status & returns support,monthly_operating_cost_usd,952.36
+Automation opportunities,#2 Order status & returns support,monthly_hours_saved_expected,196.39
+Automation opportunities,#2 Order status & returns support,annual_productivity_value_usd_expected,61275.14
+Automation opportunities,#2 Order status & returns support,annual_cash_savings_usd_expected,21446.3
+Automation opportunities,#2 Order status & returns support,payback_months_expected,7.47
+Automation opportunities,#2 Order status & returns support,risk_level,High
+Automation opportunities,#2 Order status & returns support,risks,"Incorrect answers presented to customers; Brand and complaint risk; Knowledge base drift; Processes sensitive or regulated data; Strict compliance scope: GDPR, PCI-DSS; Output can reach customers or the public; High implementation complexity"
+Automation opportunities,#2 Order status & returns support,human_oversight,Agent approval of AI drafts during pilot; clear handoff; monitoring of CSAT and escalation rates.
+Automation opportunities,#2 Order status & returns support,implementation_weeks,10
+Automation opportunities,#3 Payout reconciliation,department,Finance
+Automation opportunities,#3 Payout reconciliation,priority_score,47.4
+Automation opportunities,#3 Payout reconciliation,quadrant,Strategic project
+Automation opportunities,#3 Payout reconciliation,problem,"Finance teams match transactions across bank, ERP and spreadsheets by hand. Context: Finance matches payment processor payouts, fees and refunds to orders in NetSuite."
+Automation opportunities,#3 Payout reconciliation,recommended_solution,Rules-plus-ML matching engine with exception queues and auditable match logs.
+Automation opportunities,#3 Payout reconciliation,recommended_tools,Reconciliation module / scripts; ERP & bank feed APIs; n8n; Anomaly detection
+Automation opportunities,#3 Payout reconciliation,complexity,Medium
+Automation opportunities,#3 Payout reconciliation,implementation_cost_usd,23000.0
+Automation opportunities,#3 Payout reconciliation,monthly_operating_cost_usd,276.49
+Automation opportunities,#3 Payout reconciliation,monthly_hours_saved_expected,49.45
+Automation opportunities,#3 Payout reconciliation,annual_productivity_value_usd_expected,26701.92
+Automation opportunities,#3 Payout reconciliation,annual_cash_savings_usd_expected,9345.67
+Automation opportunities,#3 Payout reconciliation,payback_months_expected,11.8
+Automation opportunities,#3 Payout reconciliation,risk_level,Medium
+Automation opportunities,#3 Payout reconciliation,risks,"Incorrect auto-matches affecting financial statements; Audit/SOX control impact; Processes sensitive or regulated data; Strict compliance scope: GDPR, PCI-DSS"
+Automation opportunities,#3 Payout reconciliation,human_oversight,Controller approval of rule changes; exception review; auditor walkthrough of controls.
+Automation opportunities,#3 Payout reconciliation,implementation_weeks,7
+Automation opportunities,#4 Inventory sync & stock alerts,department,Operations
+Automation opportunities,#4 Inventory sync & stock alerts,priority_score,33.8
+Automation opportunities,#4 Inventory sync & stock alerts,quadrant,Reconsider
+Automation opportunities,#4 Inventory sync & stock alerts,problem,"Staff re-key data between systems, which is slow and error-prone. Context: Ops staff update stock levels from supplier spreadsheets and notify the team."
+Automation opportunities,#4 Inventory sync & stock alerts,recommended_solution,Intelligent document/data capture with validation rules feeding the system of record via API or RPA.
+Automation opportunities,#4 Inventory sync & stock alerts,recommended_tools,n8n; OCR / document AI; RPA (where no API exists); Validation rules engine
+Automation opportunities,#4 Inventory sync & stock alerts,complexity,Medium
+Automation opportunities,#4 Inventory sync & stock alerts,implementation_cost_usd,17825.0
+Automation opportunities,#4 Inventory sync & stock alerts,monthly_operating_cost_usd,162.4
+Automation opportunities,#4 Inventory sync & stock alerts,monthly_hours_saved_expected,32.24
+Automation opportunities,#4 Inventory sync & stock alerts,annual_productivity_value_usd_expected,11606.4
+Automation opportunities,#4 Inventory sync & stock alerts,annual_cash_savings_usd_expected,4062.24
+Automation opportunities,#4 Inventory sync & stock alerts,payback_months_expected,22.15
+Automation opportunities,#4 Inventory sync & stock alerts,risk_level,Low
+Automation opportunities,#4 Inventory sync & stock alerts,risks,"Extraction errors on poor-quality inputs; Upstream format changes break mappings; Strict compliance scope: GDPR, PCI-DSS"
+Automation opportunities,#4 Inventory sync & stock alerts,human_oversight,Human review queue for low-confidence extractions; weekly sample audit.
+Automation opportunities,#4 Inventory sync & stock alerts,implementation_weeks,5
+Automation opportunities,#5 Wholesale lead routing,department,Sales
+Automation opportunities,#5 Wholesale lead routing,priority_score,26.4
+Automation opportunities,#5 Wholesale lead routing,quadrant,Fill-in
+Automation opportunities,#5 Wholesale lead routing,problem,"Sales reps qualify, enrich and route leads manually. Context: Wholesale enquiries are reviewed and assigned to account managers by hand."
+Automation opportunities,#5 Wholesale lead routing,recommended_solution,"Automated lead enrichment, scoring and routing into the CRM with transparent scoring rules."
+Automation opportunities,#5 Wholesale lead routing,recommended_tools,CRM workflows; Enrichment API; n8n; Scoring model
+Automation opportunities,#5 Wholesale lead routing,complexity,Low-Medium
+Automation opportunities,#5 Wholesale lead routing,implementation_cost_usd,11000.0
+Automation opportunities,#5 Wholesale lead routing,monthly_operating_cost_usd,256.4
+Automation opportunities,#5 Wholesale lead routing,monthly_hours_saved_expected,10.67
+Automation opportunities,#5 Wholesale lead routing,annual_productivity_value_usd_expected,5120.0
+Automation opportunities,#5 Wholesale lead routing,annual_cash_savings_usd_expected,1792.0
+Automation opportunities,#5 Wholesale lead routing,payback_months_expected,64.6
+Automation opportunities,#5 Wholesale lead routing,risk_level,Medium
+Automation opportunities,#5 Wholesale lead routing,risks,"Biased or opaque scoring; Privacy rules on enrichment data; Processes sensitive or regulated data; Strict compliance scope: GDPR, PCI-DSS"
+Automation opportunities,#5 Wholesale lead routing,human_oversight,Sales ops reviews scoring weights quarterly; reps can override.
+Automation opportunities,#5 Wholesale lead routing,implementation_weeks,4
+Automation opportunities,#6 Weekly marketing performance report,department,Marketing
+Automation opportunities,#6 Weekly marketing performance report,priority_score,26.2
+Automation opportunities,#6 Weekly marketing performance report,quadrant,Reconsider
+Automation opportunities,#6 Weekly marketing performance report,problem,Recurring reports are assembled manually from spreadsheets and exports. Context: Marketing analyst compiles campaign and channel performance every Monday.
+Automation opportunities,#6 Weekly marketing performance report,recommended_solution,Automated data pipelines and scheduled dashboards; AI-generated narrative summaries clearly labelled as drafts.
+Automation opportunities,#6 Weekly marketing performance report,recommended_tools,BI dashboard; n8n scheduled workflows; Data warehouse / SQL; LLM summary (draft only)
+Automation opportunities,#6 Weekly marketing performance report,complexity,Medium
+Automation opportunities,#6 Weekly marketing performance report,implementation_cost_usd,18400.0
+Automation opportunities,#6 Weekly marketing performance report,monthly_operating_cost_usd,200.02
+Automation opportunities,#6 Weekly marketing performance report,monthly_hours_saved_expected,8.96
+Automation opportunities,#6 Weekly marketing performance report,annual_productivity_value_usd_expected,4515.84
+Automation opportunities,#6 Weekly marketing performance report,annual_cash_savings_usd_expected,1580.54
+Automation opportunities,#6 Weekly marketing performance report,payback_months_expected,104.37
+Automation opportunities,#6 Weekly marketing performance report,risk_level,Low
+Automation opportunities,#6 Weekly marketing performance report,risks,"Data quality issues propagate faster; Misleading AI narratives; Strict compliance scope: GDPR, PCI-DSS"
+Automation opportunities,#6 Weekly marketing performance report,human_oversight,Report owner signs off narrative sections; data quality checks before publish.
+Automation opportunities,#6 Weekly marketing performance report,implementation_weeks,7
+Financial projections,Portfolio - conservative,Annual hours released (h),2071.68
+Financial projections,Portfolio - conservative,FTE equivalent (FTE),1.18
+Financial projections,Portfolio - conservative,Annual productivity value (capacity) (USD),66450.12
+Financial projections,Portfolio - conservative,Annual cash savings (estimated) (USD),23257.54
+Financial projections,Portfolio - conservative,Implementation cost (USD),132843.75
+Financial projections,Portfolio - conservative,Annual operating cost (USD),30196.05
+Financial projections,Portfolio - conservative,Annual net benefit (USD),36254.07
+Financial projections,Portfolio - conservative,Annual net cash benefit (USD),-6938.51
+Financial projections,Portfolio - conservative,Payback period (months),43.97
+Financial projections,Portfolio - conservative,First-year ROI (%),-72.71
+Financial projections,Portfolio - conservative,Three-year ROI (%),-18.13
+Financial projections,Portfolio - expected,Annual hours released (h),4262.44
+Financial projections,Portfolio - expected,FTE equivalent (FTE),2.42
+Financial projections,Portfolio - expected,Annual productivity value (capacity) (USD),135436.26
+Financial projections,Portfolio - expected,Annual cash savings (estimated) (USD),47402.69
+Financial projections,Portfolio - expected,Implementation cost (USD),106275.0
+Financial projections,Portfolio - expected,Annual operating cost (USD),24156.84
+Financial projections,Portfolio - expected,Annual net benefit (USD),111279.42
+Financial projections,Portfolio - expected,Annual net cash benefit (USD),23245.85
+Financial projections,Portfolio - expected,Payback period (months),11.46
+Financial projections,Portfolio - expected,First-year ROI (%),4.71
+Financial projections,Portfolio - expected,Three-year ROI (%),214.13
+Financial projections,Portfolio - optimistic,Annual hours released (h),6748.33
+Financial projections,Portfolio - optimistic,FTE equivalent (FTE),3.83
+Financial projections,Portfolio - optimistic,Annual productivity value (capacity) (USD),212740.28
+Financial projections,Portfolio - optimistic,Annual cash savings (estimated) (USD),74459.1
+Financial projections,Portfolio - optimistic,Implementation cost (USD),95647.5
+Financial projections,Portfolio - optimistic,Annual operating cost (USD),21741.16
+Financial projections,Portfolio - optimistic,Annual net benefit (USD),190999.12
+Financial projections,Portfolio - optimistic,Annual net cash benefit (USD),52717.93
+Financial projections,Portfolio - optimistic,Payback period (months),6.01
+Financial projections,Portfolio - optimistic,First-year ROI (%),99.69
+Financial projections,Portfolio - optimistic,Three-year ROI (%),499.07
+Financial projections,Product description writing - conservative,monthly_hours_saved,26.95
+Financial projections,Product description writing - conservative,annual_productivity_value,12289.2
+Financial projections,Product description writing - conservative,annual_cash_savings,4301.22
+Financial projections,Product description writing - conservative,implementation_cost,6250.0
+Financial projections,Product description writing - conservative,annual_net_benefit,9808.2
+Financial projections,Product description writing - conservative,payback_months,7.65
+Financial projections,Product description writing - conservative,roi_pct,56.93
+Financial projections,Product description writing - expected,monthly_hours_saved,57.49
+Financial projections,Product description writing - expected,annual_productivity_value,26216.96
+Financial projections,Product description writing - expected,annual_cash_savings,9175.94
+Financial projections,Product description writing - expected,implementation_cost,5000.0
+Financial projections,Product description writing - expected,annual_net_benefit,24232.16
+Financial projections,Product description writing - expected,payback_months,2.48
+Financial projections,Product description writing - expected,roi_pct,384.64
+Financial projections,Product description writing - optimistic,monthly_hours_saved,93.88
+Financial projections,Product description writing - optimistic,annual_productivity_value,42807.38
+Financial projections,Product description writing - optimistic,annual_cash_savings,14982.58
+Financial projections,Product description writing - optimistic,implementation_cost,4500.0
+Financial projections,Product description writing - optimistic,annual_net_benefit,41021.06
+Financial projections,Product description writing - optimistic,payback_months,1.32
+Financial projections,Product description writing - optimistic,roi_pct,811.58
+Financial projections,Order status & returns support - conservative,monthly_hours_saved,92.06
+Financial projections,Order status & returns support - conservative,annual_productivity_value,28722.72
+Financial projections,Order status & returns support - conservative,annual_cash_savings,10052.95
+Financial projections,Order status & returns support - conservative,implementation_cost,38812.5
+Financial projections,Order status & returns support - conservative,annual_net_benefit,14437.32
+Financial projections,Order status & returns support - conservative,payback_months,32.26
+Financial projections,Order status & returns support - conservative,roi_pct,-62.8
+Financial projections,Order status & returns support - expected,monthly_hours_saved,196.39
+Financial projections,Order status & returns support - expected,annual_productivity_value,61275.14
+Financial projections,Order status & returns support - expected,annual_cash_savings,21446.3
+Financial projections,Order status & returns support - expected,implementation_cost,31050.0
+Financial projections,Order status & returns support - expected,annual_net_benefit,49846.82
+Financial projections,Order status & returns support - expected,payback_months,7.47
+Financial projections,Order status & returns support - expected,roi_pct,60.54
+Financial projections,Order status & returns support - optimistic,monthly_hours_saved,320.68
+Financial projections,Order status & returns support - optimistic,annual_productivity_value,100050.81
+Financial projections,Order status & returns support - optimistic,annual_cash_savings,35017.78
+Financial projections,Order status & returns support - optimistic,implementation_cost,27945.0
+Financial projections,Order status & returns support - optimistic,annual_net_benefit,89765.32
+Financial projections,Order status & returns support - optimistic,payback_months,3.74
+Financial projections,Order status & returns support - optimistic,roi_pct,221.22
+Financial projections,Payout reconciliation - conservative,monthly_hours_saved,26.49
+Financial projections,Payout reconciliation - conservative,annual_productivity_value,14304.6
+Financial projections,Payout reconciliation - conservative,annual_cash_savings,5006.61
+Financial projections,Payout reconciliation - conservative,implementation_cost,28750.0
+Financial projections,Payout reconciliation - conservative,annual_net_benefit,10157.25
+Financial projections,Payout reconciliation - conservative,payback_months,33.97
+Financial projections,Payout reconciliation - conservative,roi_pct,-64.67
+Financial projections,Payout reconciliation - expected,monthly_hours_saved,49.45
+Financial projections,Payout reconciliation - expected,annual_productivity_value,26701.92
+Financial projections,Payout reconciliation - expected,annual_cash_savings,9345.67
+Financial projections,Payout reconciliation - expected,implementation_cost,23000.0
+Financial projections,Payout reconciliation - expected,annual_net_benefit,23384.04
+Financial projections,Payout reconciliation - expected,payback_months,11.8
+Financial projections,Payout reconciliation - expected,roi_pct,1.67
+Financial projections,Payout reconciliation - optimistic,monthly_hours_saved,71.3
+Financial projections,Payout reconciliation - optimistic,annual_productivity_value,38503.21
+Financial projections,Payout reconciliation - optimistic,annual_cash_savings,13476.13
+Financial projections,Payout reconciliation - optimistic,implementation_cost,20700.0
+Financial projections,Payout reconciliation - optimistic,annual_net_benefit,35517.12
+Financial projections,Payout reconciliation - optimistic,payback_months,6.99
+Financial projections,Payout reconciliation - optimistic,roi_pct,71.58
+Financial projections,Inventory sync & stock alerts - conservative,monthly_hours_saved,16.74
+Financial projections,Inventory sync & stock alerts - conservative,annual_productivity_value,6026.4
+Financial projections,Inventory sync & stock alerts - conservative,annual_cash_savings,2109.24
+Financial projections,Inventory sync & stock alerts - conservative,implementation_cost,22281.25
+Financial projections,Inventory sync & stock alerts - conservative,annual_net_benefit,3590.4
+Financial projections,Inventory sync & stock alerts - conservative,payback_months,74.47
+Financial projections,Inventory sync & stock alerts - conservative,roi_pct,-83.89
+Financial projections,Inventory sync & stock alerts - expected,monthly_hours_saved,32.24
+Financial projections,Inventory sync & stock alerts - expected,annual_productivity_value,11606.4
+Financial projections,Inventory sync & stock alerts - expected,annual_cash_savings,4062.24
+Financial projections,Inventory sync & stock alerts - expected,implementation_cost,17825.0
+Financial projections,Inventory sync & stock alerts - expected,annual_net_benefit,9657.6
+Financial projections,Inventory sync & stock alerts - expected,payback_months,22.15
+Financial projections,Inventory sync & stock alerts - expected,roi_pct,-45.82
+Financial projections,Inventory sync & stock alerts - optimistic,monthly_hours_saved,47.12
+Financial projections,Inventory sync & stock alerts - optimistic,annual_productivity_value,16963.2
+Financial projections,Inventory sync & stock alerts - optimistic,annual_cash_savings,5937.12
+Financial projections,Inventory sync & stock alerts - optimistic,implementation_cost,16042.5
+Financial projections,Inventory sync & stock alerts - optimistic,annual_net_benefit,15209.28
+Financial projections,Inventory sync & stock alerts - optimistic,payback_months,12.66
+Financial projections,Inventory sync & stock alerts - optimistic,roi_pct,-5.19
+Financial projections,Wholesale lead routing - conservative,monthly_hours_saved,5.6
+Financial projections,Wholesale lead routing - conservative,annual_productivity_value,2688.0
+Financial projections,Wholesale lead routing - conservative,annual_cash_savings,940.8
+Financial projections,Wholesale lead routing - conservative,implementation_cost,13750.0
+Financial projections,Wholesale lead routing - conservative,annual_net_benefit,-1158.0
+Financial projections,Wholesale lead routing - conservative,payback_months,
+Financial projections,Wholesale lead routing - conservative,roi_pct,-108.42
+Financial projections,Wholesale lead routing - expected,monthly_hours_saved,10.67
+Financial projections,Wholesale lead routing - expected,annual_productivity_value,5120.0
+Financial projections,Wholesale lead routing - expected,annual_cash_savings,1792.0
+Financial projections,Wholesale lead routing - expected,implementation_cost,11000.0
+Financial projections,Wholesale lead routing - expected,annual_net_benefit,2043.2
+Financial projections,Wholesale lead routing - expected,payback_months,64.6
+Financial projections,Wholesale lead routing - expected,roi_pct,-81.43
+Financial projections,Wholesale lead routing - optimistic,monthly_hours_saved,16.47
+Financial projections,Wholesale lead routing - optimistic,annual_productivity_value,7904.0
+Financial projections,Wholesale lead routing - optimistic,annual_cash_savings,2766.4
+Financial projections,Wholesale lead routing - optimistic,implementation_cost,9900.0
+Financial projections,Wholesale lead routing - optimistic,annual_net_benefit,5134.88
+Financial projections,Wholesale lead routing - optimistic,payback_months,23.14
+Financial projections,Wholesale lead routing - optimistic,roi_pct,-48.13
+Financial projections,Weekly marketing performance report - conservative,monthly_hours_saved,4.8
+Financial projections,Weekly marketing performance report - conservative,annual_productivity_value,2419.2
+Financial projections,Weekly marketing performance report - conservative,annual_cash_savings,846.72
+Financial projections,Weekly marketing performance report - conservative,implementation_cost,23000.0
+Financial projections,Weekly marketing performance report - conservative,annual_net_benefit,-581.1
+Financial projections,Weekly marketing performance report - conservative,payback_months,
+Financial projections,Weekly marketing performance report - conservative,roi_pct,-102.53
+Financial projections,Weekly marketing performance report - expected,monthly_hours_saved,8.96
+Financial projections,Weekly marketing performance report - expected,annual_productivity_value,4515.84
+Financial projections,Weekly marketing performance report - expected,annual_cash_savings,1580.54
+Financial projections,Weekly marketing performance report - expected,implementation_cost,18400.0
+Financial projections,Weekly marketing performance report - expected,annual_net_benefit,2115.6
+Financial projections,Weekly marketing performance report - expected,payback_months,104.37
+Financial projections,Weekly marketing performance report - expected,roi_pct,-88.5
+Financial projections,Weekly marketing performance report - optimistic,monthly_hours_saved,12.92
+Financial projections,Weekly marketing performance report - optimistic,annual_productivity_value,6511.68
+Financial projections,Weekly marketing performance report - optimistic,annual_cash_savings,2279.09
+Financial projections,Weekly marketing performance report - optimistic,implementation_cost,16560.0
+Financial projections,Weekly marketing performance report - optimistic,annual_net_benefit,4351.46
+Financial projections,Weekly marketing performance report - optimistic,payback_months,45.67
+Financial projections,Weekly marketing performance report - optimistic,roi_pct,-73.72
+Risk assessment,Overall,level,Medium (average 3.0/5)
+Risk assessment,Data privacy,level,5/5 Very High
+Risk assessment,Data privacy,rationale,Personal data handled: yes; privacy regimes: GDPR.
+Risk assessment,Data privacy,mitigations,Data minimisation and field-level redaction before any model call; Data processing agreements with AI vendors; Retention limits and access logging
+Risk assessment,Data privacy,owner,Data Protection Officer / Privacy lead
+Risk assessment,Security risks,level,3/5 Medium
+Risk assessment,Security risks,rationale,"Each new integration adds credentials, API surface and automation privileges."
+Risk assessment,Security risks,mitigations,Least-privilege service accounts and secret vault; Security review per integration; Audit logs on automated actions
+Risk assessment,Security risks,owner,CISO / IT Security
+Risk assessment,AI hallucination risks,level,4/5 High
+Risk assessment,AI hallucination risks,rationale,3 opportunities rely on generative AI; 2 produce customer- or public-facing output.
+Risk assessment,AI hallucination risks,mitigations,Retrieval from approved sources only (RAG); Structured outputs with schema validation; Human approval for external content; Deterministic calculations for all financial figures
+Risk assessment,AI hallucination risks,owner,AI Product Owner
+Risk assessment,Regulatory considerations,level,3/5 Medium
+Risk assessment,Regulatory considerations,rationale,"Declared frameworks: GDPR, PCI-DSS. This is not legal advice."
+Risk assessment,Regulatory considerations,mitigations,Legal/compliance review before production; Maintain AI system inventory and impact assessments; Document model and data lineage
+Risk assessment,Regulatory considerations,owner,Legal & Compliance
+Risk assessment,Human oversight,level,3/5 Medium
+Risk assessment,Human oversight,rationale,1 high-risk opportunities require mandatory human-in-the-loop controls.
+Risk assessment,Human oversight,mitigations,Human-in-the-loop review queues with confidence thresholds; Clear escalation paths; Approval gates for consequential actions (implemented in this app for workflow dispatch)
+Risk assessment,Human oversight,owner,Process owners
+Risk assessment,Vendor dependency,level,3/5 Medium
+Risk assessment,Vendor dependency,rationale,20 distinct tool types recommended.
+Risk assessment,Vendor dependency,mitigations,OpenAI-compatible abstraction to switch model providers; Prefer open/portable automation (n8n self-hosted); Exit clauses and data export rights
+Risk assessment,Vendor dependency,owner,Procurement / Enterprise Architecture
+Risk assessment,Operational resilience,level,2/5 Low
+Risk assessment,Operational resilience,rationale,Automations become part of critical paths; failures must degrade gracefully to manual processing.
+Risk assessment,Operational resilience,mitigations,Documented manual fallback procedures; Monitoring and alerting on workflow failures; Staged rollout with rollback plan
+Risk assessment,Operational resilience,owner,Operations / IT
+Risk assessment,Data quality,level,2/5 Low
+Risk assessment,Data quality,rationale,Self-assessed data availability: 4/5.
+Risk assessment,Data quality,mitigations,Data quality checks at ingestion; Master data ownership; Measure baseline error rates before automation
+Risk assessment,Data quality,owner,Data owners
+Risk assessment,Employee adoption readiness,level,2/5 Low
+Risk assessment,Employee adoption readiness,rationale,Technology readiness 4/5; 6 processes affected.
+Risk assessment,Employee adoption readiness,mitigations,"Involve process staff in design; Training and change champions; Communicate that released capacity is redeployed, measured transparently"
+Risk assessment,Employee adoption readiness,owner,HR / Change management
+Risk assessment,Required control,control,No AI-generated financial estimate replaces deterministic calculations without review
+Risk assessment,Required control,control,Consequential automated actions require recorded human approval
+Risk assessment,Required control,control,Prompt-injection screening of all free-text inputs sent to AI models
+Risk assessment,Required control,control,"Secrets kept in environment variables / vault, never in code"
+Recommended technology stack,n8n,category,Workflow orchestration
+Recommended technology stack,n8n,used_by_opportunities,Payout reconciliation; Inventory sync & stock alerts; Wholesale lead routing
+Recommended technology stack,n8n,departments,Finance; Operations; Sales
+Recommended technology stack,OpenAI-compatible LLM,category,Generative AI
+Recommended technology stack,OpenAI-compatible LLM,used_by_opportunities,Product description writing; Order status & returns support
+Recommended technology stack,OpenAI-compatible LLM,departments,Customer Service; Marketing
+Recommended technology stack,Anomaly detection,category,Integration / application
+Recommended technology stack,Anomaly detection,used_by_opportunities,Payout reconciliation
+Recommended technology stack,Anomaly detection,departments,Finance
+Recommended technology stack,BI dashboard,category,Integration / application
+Recommended technology stack,BI dashboard,used_by_opportunities,Weekly marketing performance report
+Recommended technology stack,BI dashboard,departments,Marketing
+Recommended technology stack,Brand style guide prompts,category,Integration / application
+Recommended technology stack,Brand style guide prompts,used_by_opportunities,Product description writing
+Recommended technology stack,Brand style guide prompts,departments,Marketing
+Recommended technology stack,CMS integration,category,Integration / application
+Recommended technology stack,CMS integration,used_by_opportunities,Product description writing
+Recommended technology stack,CMS integration,departments,Marketing
+Recommended technology stack,CRM workflows,category,Integration / application
+Recommended technology stack,CRM workflows,used_by_opportunities,Wholesale lead routing
+Recommended technology stack,CRM workflows,departments,Sales
+Recommended technology stack,Data warehouse / SQL,category,Integration / application
+Recommended technology stack,Data warehouse / SQL,used_by_opportunities,Weekly marketing performance report
+Recommended technology stack,Data warehouse / SQL,departments,Marketing
+Recommended technology stack,ERP & bank feed APIs,category,Integration / application
+Recommended technology stack,ERP & bank feed APIs,used_by_opportunities,Payout reconciliation
+Recommended technology stack,ERP & bank feed APIs,departments,Finance
+Recommended technology stack,Enrichment API,category,Integration / application
+Recommended technology stack,Enrichment API,used_by_opportunities,Wholesale lead routing
+Recommended technology stack,Enrichment API,departments,Sales
+Recommended technology stack,Helpdesk integration,category,Integration / application
+Recommended technology stack,Helpdesk integration,used_by_opportunities,Order status & returns support
+Recommended technology stack,Helpdesk integration,departments,Customer Service
+Recommended technology stack,Intent classifier,category,Integration / application
+Recommended technology stack,Intent classifier,used_by_opportunities,Order status & returns support
+Recommended technology stack,Intent classifier,departments,Customer Service
+Recommended technology stack,LLM summary (draft only),category,Generative AI
+Recommended technology stack,LLM summary (draft only),used_by_opportunities,Weekly marketing performance report
+Recommended technology stack,LLM summary (draft only),departments,Marketing
+Recommended technology stack,OCR / document AI,category,Integration / application
+Recommended technology stack,OCR / document AI,used_by_opportunities,Inventory sync & stock alerts
+Recommended technology stack,OCR / document AI,departments,Operations
+Recommended technology stack,RAG over approved knowledge base,category,Generative AI
+Recommended technology stack,RAG over approved knowledge base,used_by_opportunities,Order status & returns support
+Recommended technology stack,RAG over approved knowledge base,departments,Customer Service
+Recommended technology stack,RPA (where no API exists),category,Integration / application
+Recommended technology stack,RPA (where no API exists),used_by_opportunities,Inventory sync & stock alerts
+Recommended technology stack,RPA (where no API exists),departments,Operations
+Recommended technology stack,Reconciliation module / scripts,category,Integration / application
+Recommended technology stack,Reconciliation module / scripts,used_by_opportunities,Payout reconciliation
+Recommended technology stack,Reconciliation module / scripts,departments,Finance
+Recommended technology stack,Scoring model,category,Integration / application
+Recommended technology stack,Scoring model,used_by_opportunities,Wholesale lead routing
+Recommended technology stack,Scoring model,departments,Sales
+Recommended technology stack,Validation rules engine,category,Integration / application
+Recommended technology stack,Validation rules engine,used_by_opportunities,Inventory sync & stock alerts
+Recommended technology stack,Validation rules engine,departments,Operations
+Recommended technology stack,n8n scheduled workflows,category,Workflow orchestration
+Recommended technology stack,n8n scheduled workflows,used_by_opportunities,Weekly marketing performance report
+Recommended technology stack,n8n scheduled workflows,departments,Marketing
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",estimated_weeks,3
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",responsible_roles,Executive sponsor; Solution architect; CISO
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",resources,"1 solution architect, 1 automation engineer (part-time), security reviewer"
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",dependencies,
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",milestones,AI usage policy approved -> n8n / integration platform provisioned -> Baseline metrics captured
+Transformation roadmap,"Quick wins (weeks 1-4): Foundation: governance, data access & automation platform",success_metrics,Baseline hours and error rates recorded for every in-scope process
+Transformation roadmap,Quick wins (weeks 1-4): Product description writing — content creation automation,estimated_weeks,4
+Transformation roadmap,Quick wins (weeks 1-4): Product description writing — content creation automation,responsible_roles,Automation engineer; Process owner
+Transformation roadmap,Quick wins (weeks 1-4): Product description writing — content creation automation,resources,"Automation engineer, Process owner"
+Transformation roadmap,Quick wins (weeks 1-4): Product description writing — content creation automation,dependencies,"Foundation: governance, data access & automation platform"
+Transformation roadmap,Quick wins (weeks 1-4): Product description writing — content creation automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,Quick wins (weeks 1-4): Product description writing — content creation automation,success_metrics,Monthly hours on process reduced by >= 57 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 30 days: Wholesale lead routing — lead management automation,estimated_weeks,4
+Transformation roadmap,First 30 days: Wholesale lead routing — lead management automation,responsible_roles,Automation engineer; Process owner; Business analyst
+Transformation roadmap,First 30 days: Wholesale lead routing — lead management automation,resources,"Automation engineer, Process owner, Business analyst"
+Transformation roadmap,First 30 days: Wholesale lead routing — lead management automation,dependencies,"Foundation: governance, data access & automation platform"
+Transformation roadmap,First 30 days: Wholesale lead routing — lead management automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 30 days: Wholesale lead routing — lead management automation,success_metrics,Monthly hours on process reduced by >= 11 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 90 days: Payout reconciliation — reconciliation automation,estimated_weeks,7
+Transformation roadmap,First 90 days: Payout reconciliation — reconciliation automation,responsible_roles,Solution architect; Automation engineer; Process owner
+Transformation roadmap,First 90 days: Payout reconciliation — reconciliation automation,resources,"Solution architect, Automation engineer, Process owner, Data analyst"
+Transformation roadmap,First 90 days: Payout reconciliation — reconciliation automation,dependencies,"Foundation: governance, data access & automation platform; API access to: n8n, Anomaly detection"
+Transformation roadmap,First 90 days: Payout reconciliation — reconciliation automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 90 days: Payout reconciliation — reconciliation automation,success_metrics,Monthly hours on process reduced by >= 49 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 90 days: Inventory sync & stock alerts — data entry automation,estimated_weeks,5
+Transformation roadmap,First 90 days: Inventory sync & stock alerts — data entry automation,responsible_roles,Solution architect; Automation engineer; Process owner
+Transformation roadmap,First 90 days: Inventory sync & stock alerts — data entry automation,resources,"Solution architect, Automation engineer, Process owner, Data analyst"
+Transformation roadmap,First 90 days: Inventory sync & stock alerts — data entry automation,dependencies,"Foundation: governance, data access & automation platform; API access to: RPA (where no API exists), Validation rules engine"
+Transformation roadmap,First 90 days: Inventory sync & stock alerts — data entry automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 90 days: Inventory sync & stock alerts — data entry automation,success_metrics,Monthly hours on process reduced by >= 32 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,First 90 days: Weekly marketing performance report — reporting automation,estimated_weeks,7
+Transformation roadmap,First 90 days: Weekly marketing performance report — reporting automation,responsible_roles,Solution architect; Automation engineer; Process owner
+Transformation roadmap,First 90 days: Weekly marketing performance report — reporting automation,resources,"Solution architect, Automation engineer, Process owner, Data analyst"
+Transformation roadmap,First 90 days: Weekly marketing performance report — reporting automation,dependencies,"Foundation: governance, data access & automation platform; API access to: Data warehouse / SQL, LLM summary (draft only)"
+Transformation roadmap,First 90 days: Weekly marketing performance report — reporting automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,First 90 days: Weekly marketing performance report — reporting automation,success_metrics,Monthly hours on process reduced by >= 9 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,Six-month implementation: Order status & returns support — customer inquiry automation,estimated_weeks,10
+Transformation roadmap,Six-month implementation: Order status & returns support — customer inquiry automation,responsible_roles,Solution architect; 2x Automation engineers; Integration developer
+Transformation roadmap,Six-month implementation: Order status & returns support — customer inquiry automation,resources,"Solution architect, 2x Automation engineers, Integration developer, Process owner, Security reviewer"
+Transformation roadmap,Six-month implementation: Order status & returns support — customer inquiry automation,dependencies,"Foundation: governance, data access & automation platform; Privacy/compliance impact assessment; API access to: OpenAI-compatible LLM, Intent classifier"
+Transformation roadmap,Six-month implementation: Order status & returns support — customer inquiry automation,milestones,Discovery & design -> Build & integrate -> Pilot with human review -> Rollout & handover
+Transformation roadmap,Six-month implementation: Order status & returns support — customer inquiry automation,success_metrics,Monthly hours on process reduced by >= 196 h (expected scenario); Error/rework rate below baseline; Human-review override rate tracked and trending down
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,estimated_weeks,26
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,responsible_roles,Executive sponsor; AI CoE lead; Finance business partner
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,resources,AI centre of excellence (2-4 FTE)
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,dependencies,Results from pilots in earlier phases
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,milestones,Benefits realisation review -> Model/vendor review -> Next-wave process discovery
+Transformation roadmap,Long-term transformation (6-18 months): Scale: AI operating model & continuous improvement,success_metrics,Realised vs estimated benefits reported quarterly
+Assumptions and limitations,Assumption 1,text,All figures are planning estimates calculated from the assessment inputs and the documented rule base (ROI_METHODOLOGY.md); they are not measured outcomes.
+Assumptions and limitations,Assumption 2,text,"Automation rates and cost parameters per process type are planning assumptions, not benchmarks from real deployments."
+Assumptions and limitations,Assumption 3,text,"Scenarios: conservative = low automation rate, 60% adoption, costs x1.25; expected = mid automation rate, 80% adoption, costs x1.0; optimistic = high automation rate, 95% adoption, costs x0.9."
+Assumptions and limitations,Assumption 4,text,"Productivity value = released hours x fully loaded hourly cost (default $32/h); it represents capacity, not cash."
+Assumptions and limitations,Assumption 5,text,Cash savings assume 35% of released capacity is converted into actual spend reduction.
+Assumptions and limitations,Assumption 6,text,"FTE equivalent uses 1,760 working hours per year."
+Assumptions and limitations,Assumption 7,text,"No discounting (NPV/IRR), taxes, inflation, revenue uplift or quality benefits are modelled; error rates are reported as rework hours only."
+Assumptions and limitations,Assumption 8,text,Governance ratings are a structured starting point and not legal or compliance advice.
+Assumptions and limitations,Disclaimer,text,"All figures are planning estimates calculated from the inputs and documented assumptions (ROI_METHODOLOGY.md). Productivity value represents released capacity, not guaranteed cash savings. Results are not measured outcomes."
