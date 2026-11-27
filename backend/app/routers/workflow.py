@@ -20,7 +20,7 @@ router = APIRouter(prefix="/api", tags=["workflow"], dependencies=[Depends(requi
 def _serialize(r: ApprovalRequest) -> dict:
     return {
         "id": r.id, "analysis_id": r.analysis_id, "action": r.action, "status": r.status,
-        "requested_by": r.requested_by, "decided_by": r.decided_by, "note": r.note, "outcome": r.outcome,
+        "requested_by": r.requested_by, "recipient": r.recipient, "decided_by": r.decided_by, "note": r.note, "outcome": r.outcome,
         "created_at": r.created_at.isoformat(), "decided_at": r.decided_at.isoformat() if r.decided_at else None,
     }
 
@@ -29,7 +29,9 @@ def _serialize(r: ApprovalRequest) -> dict:
 def request_action(analysis_id: str, body: DispatchRequest, session: Session = Depends(get_session)):
     if not session.get(Analysis, analysis_id):
         raise HTTPException(404, "Analysis not found")
-    req = ApprovalRequest(analysis_id=analysis_id, action=body.action, requested_by=body.requested_by)
+    if body.action == "send_email_report" and not body.recipient:
+        raise HTTPException(422, "recipient is required for send_email_report")
+    req = ApprovalRequest(analysis_id=analysis_id, action=body.action, requested_by=body.requested_by, recipient=body.recipient)
     session.add(req)
     session.flush()
     session.add(AuditEvent(event="approval.requested", subject_id=req.id, detail={"action": body.action}))
@@ -43,6 +45,15 @@ def list_approvals(session: Session = Depends(get_session), status: str | None =
     if status:
         q = q.where(ApprovalRequest.status == status)
     return [_serialize(r) for r in session.scalars(q).all()]
+
+
+@router.get("/approvals/{approval_id}")
+def get_approval(approval_id: str, session: Session = Depends(get_session)):
+    """Used by the n8n email workflow to verify a human approved the request before sending."""
+    req = session.get(ApprovalRequest, approval_id)
+    if not req:
+        raise HTTPException(404, "Approval request not found")
+    return _serialize(req)
 
 
 def _payload(analysis: Analysis) -> dict:
@@ -74,7 +85,10 @@ def decide(approval_id: str, body: ApprovalDecision, session: Session = Depends(
     else:
         req.status = "approved"
         analysis = session.get(Analysis, req.analysis_id)
-        if not settings.n8n_webhook_url:
+        if req.action == "send_email_report":
+            req.outcome = {"dispatched": False, "reason": "Approval recorded. The app never sends email itself; the n8n "
+                           "email workflow verifies this approval via GET /api/approvals/{id} before sending."}
+        elif not settings.n8n_webhook_url:
             req.outcome = {"dispatched": False, "reason": "N8N_WEBHOOK_URL not configured; approval recorded only."}
         else:
             try:

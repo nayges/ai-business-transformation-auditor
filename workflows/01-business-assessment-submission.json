@@ -1,0 +1,197 @@
+{
+  "name": "Auditor 1/5 - Business assessment submission",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Business assessment submission\nReceives an assessment (same JSON schema as `POST /api/assessments`, see docs/API.md) from a form, CRM or website and forwards it to the Auditor API. The API validates every field (Pydantic) and runs the deterministic engine.\n\nNeeds: `AUDITOR_API_URL` env var, Header Auth credential `X-API-Key` (production mode).",
+        "width": 420,
+        "height": 260
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3e1d6156-546c-57b7-89b6-e21b11d7b243"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "auditor-assessment",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Assessment webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "auditor-assessment",
+      "id": "66ef7012-01dd-5a74-99ee-387f60031fb1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/assessments",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "name": "Create assessment (Auditor API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "c1334c3d-541d-5075-9bdd-649f37be58d9"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 201,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Created?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "id": "7df47c2b-936b-5c93-86ef-931e8f57766c"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ assessment_id: $json.body.assessment_id, analysis_id: $json.body.analysis_id, status: 'analysed' }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "name": "Respond 201 with IDs",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        200
+      ],
+      "id": "ce3911d9-ae25-5864-a1ce-3b62b4b2cd10"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'assessment rejected by API', status: $json.statusCode, detail: $json.body }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "name": "Respond validation error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        420
+      ],
+      "id": "69552eb6-8e1a-5c7a-be34-2dfc40252f9a"
+    }
+  ],
+  "connections": {
+    "Assessment webhook": {
+      "main": [
+        [
+          {
+            "node": "Create assessment (Auditor API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create assessment (Auditor API)": {
+      "main": [
+        [
+          {
+            "node": "Created?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Created?": {
+      "main": [
+        [
+          {
+            "node": "Respond 201 with IDs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond validation error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "ai-business-transformation-auditor"
+  },
+  "tags": [
+    {
+      "name": "auditor"
+    },
+    {
+      "name": "intake"
+    }
+  ]
+}

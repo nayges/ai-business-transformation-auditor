@@ -70,7 +70,8 @@ def test_malformed_json(client):
 
 def test_demo_scenarios(client):
     scenarios = client.get("/api/demo/scenarios").json()
-    assert [s["key"] for s in scenarios] == ["northwind-logistics", "maple-health-clinics", "brightcart-retail"]
+    assert [s["key"] for s in scenarios] == ["ecommerce", "professional-services", "manufacturing"]
+    assert [s["sector"] for s in scenarios] == ["E-commerce", "Professional services", "Manufacturing"]
     assert all(s["fictional"] for s in scenarios)
     for s in scenarios:
         r = client.post(f"/api/demo/scenarios/{s['key']}/load")
@@ -160,3 +161,77 @@ def test_ai_estimate_review_requires_suggestions(client, minimal_assessment):
     assert r.status_code == 409
     r = client.post(f"/api/analyses/{ids['analysis_id']}/ai-estimates/opp-99/review", json={"decision": "accept", "reviewer": "bob"})
     assert r.status_code == 404
+
+
+def test_dataset_matches_scenario_volumes():
+    """monthly_volume in each scenario equals the 12-month average of its synthetic dataset."""
+    import csv
+    import json
+
+    from conftest import ROOT, SCENARIO_FILES
+
+    for fname in SCENARIO_FILES:
+        sc = json.loads((ROOT / "sample-data" / fname).read_text())
+        assert sc["_fictional"] is True
+        key = sc["_dataset"].split("/")[1].split("_monthly")[0]
+        with open(ROOT / "sample-data" / "datasets" / f"{key}_monthly_volumes.csv") as f:
+            rows = {r["process"]: r for r in csv.DictReader(f)}
+        for p in sc["processes"]:
+            months = [float(v) for k, v in rows[p["name"]].items() if k[:4].isdigit()]
+            assert len(months) == 12
+            assert round(sum(months) / 12) == p["monthly_volume"]
+
+
+def test_simulated_ai_suggestions_and_review(client):
+    r = client.post("/api/demo/scenarios/ecommerce/load?simulate_ai=true")
+    assert r.status_code == 201
+    aid = r.json()["analysis_id"]
+    an = client.get(f"/api/analyses/{aid}").json()
+    assert "SIMULATED" in an["engine_label"]
+    assert an["ai_status"]["simulated"] is True
+    o = an["opportunities"][0]
+    est = o["ai_suggested_estimates"]
+    assert est["review_status"] == "pending_review" and est["simulated"] is True
+    assert est["implementation_cost"] != o["estimated_implementation_cost"]
+    portfolio_before = an["portfolio"]
+    rv = client.post(f"/api/analyses/{aid}/ai-estimates/{o['id']}/review", json={"decision": "accept", "reviewer": "cfo@example.com"})
+    assert rv.status_code == 200 and rv.json()["status"] == "accepted"
+    again = client.post(f"/api/analyses/{aid}/ai-estimates/{o['id']}/review", json={"decision": "reject", "reviewer": "x@example.com"})
+    assert again.status_code == 409
+    second = an["opportunities"][1]["id"]
+    assert client.post(f"/api/analyses/{aid}/ai-estimates/{second}/review", json={"decision": "reject", "reviewer": "cfo@example.com"}).json()["status"] == "rejected"
+    after = client.get(f"/api/analyses/{aid}").json()
+    assert after["portfolio"] == portfolio_before  # deterministic figures untouched
+    assert after["opportunities"][0]["ai_suggested_estimates"]["reviewed_by"] == "cfo@example.com"
+
+
+def test_simulated_ai_forbidden_in_production(client, minimal_assessment):
+    from app.config import get_settings
+
+    prod = get_settings().model_copy(update={"app_mode": "production"})
+    client.app.dependency_overrides[get_settings] = lambda: prod
+    from app.security import require_api_key
+
+    client.app.dependency_overrides[require_api_key] = lambda: "test"
+    r = client.post("/api/assessments?simulate_ai=true", json=minimal_assessment)
+    assert r.status_code == 403
+    client.app.dependency_overrides.clear()
+
+
+def test_email_action_requires_recipient_and_never_sends(client, minimal_assessment, monkeypatch):
+    from app.routers import workflow
+
+    def fail(*a, **k):
+        raise AssertionError("must not send anything")
+
+    monkeypatch.setattr(workflow.httpx, "post", fail)
+    ids = client.post("/api/assessments", json=minimal_assessment).json()
+    url = f"/api/analyses/{ids['analysis_id']}/actions"
+    assert client.post(url, json={"action": "send_email_report", "requested_by": "alice"}).status_code == 422
+    assert client.post(url, json={"action": "send_email_report", "requested_by": "alice", "recipient": "not-an-email"}).status_code == 422
+    req = client.post(url, json={"action": "send_email_report", "requested_by": "alice", "recipient": "cfo@example.com"}).json()
+    assert client.get(f"/api/approvals/{req['id']}").json()["status"] == "pending"
+    d = client.post(f"/api/approvals/{req['id']}/decision", json={"decision": "approve", "decided_by": "bob"}).json()
+    assert d["status"] == "approved" and d["outcome"]["dispatched"] is False
+    assert client.get(f"/api/approvals/{req['id']}").json()["recipient"] == "cfo@example.com"
+    assert client.get("/api/approvals/nope").status_code == 404

@@ -1,0 +1,475 @@
+{
+  "name": "Auditor 4/5 - Email notification (human approval required)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Email notification - NEVER sends automatically\n1. Creates an approval request in the Auditor (`send_email_report`) and returns its id + this execution's resume URL.\n2. Pauses at the Wait node (max 72 h; on timeout nothing is sent).\n3. When resumed (by workflow 5 or the app's approval), it RE-CHECKS the approval via `GET /api/approvals/{id}`: status must be `approved`, the action must be `send_email_report`, and the approver must differ from the requester.\n4. Only then is the PDF attached and the email sent.\nResuming the URL alone cannot send an email.",
+        "width": 520,
+        "height": 300
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -40
+      ],
+      "id": "fb0ca00d-999b-5f41-b5b0-f0509a40d2c3"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "auditor-email",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Email request webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "auditor-email",
+      "id": "3f74d1b6-246a-50e3-9df8-f5ebcf1a53be"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/analyses/{{ $json.body.analysis_id }}/actions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'send_email_report', requested_by: $json.body.requested_by, recipient: $json.body.recipient }) }}"
+      },
+      "name": "Create approval request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "c38a79a5-9d7f-5d6f-92a2-ec0919630cc2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 201,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Request created?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "id": "20ffa5bc-397b-5c37-ba5e-9d12475dad66"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ approval_id: $json.body.id, status: 'pending_human_approval', resume_url: $execution.resumeUrl, note: 'Nothing is sent until a different person approves this request.' }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "name": "Respond: awaiting approval",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ],
+      "id": "b1730d5f-daf3-50a0-9392-b2a8999acb57"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'could not create approval request', detail: $json.body }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "name": "Respond: request rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        420
+      ],
+      "id": "9041858b-ec45-583f-9d57-ed10ebbb3220"
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "limitWaitTime": true,
+        "limitType": "afterTimeInterval",
+        "resumeAmount": 72,
+        "resumeUnit": "hours",
+        "options": {}
+      },
+      "name": "Wait for human decision (max 72h)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        200
+      ],
+      "webhookId": "auditor-email-approval",
+      "id": "eefa67d3-e4b4-5685-b7d1-6280c4257d47"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/approvals/{{ $('Create approval request').item.json.body.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Re-check approval in Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "4ccdbd4a-b938-5065-8346-46c9b92cd8f5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.body.status }}",
+              "rightValue": "approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.body.action }}",
+              "rightValue": "send_email_report",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.body.decided_by }}",
+              "rightValue": "={{ $json.body.requested_by }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Approved by a second person?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        200
+      ],
+      "id": "20d3774d-ddaa-5eb9-9f24-bdd0fc0f8100"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/analyses/{{ $json.body.analysis_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Fetch report summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        120
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "d9b2727e-7b39-5ba7-a251-d0d6eb09ee1a"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/analyses/{{ $('Re-check approval in Auditor').item.json.body.analysis_id }}/report.pdf",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "file",
+              "outputPropertyName": "report"
+            }
+          }
+        }
+      },
+      "name": "Attach PDF report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "4dfad5e8-ac9d-56ff-9067-af49caf43e12"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.AUDITOR_EMAIL_FROM }}",
+        "toEmail": "={{ $('Re-check approval in Auditor').item.json.body.recipient }}",
+        "subject": "=AI transformation audit report - {{ $('Fetch report summary').item.json.body.company_name }}",
+        "emailFormat": "text",
+        "text": "=Hello,\n\nAttached is the AI business transformation audit for {{ $('Fetch report summary').item.json.body.company_name }}.\nThis report was approved by {{ $('Re-check approval in Auditor').item.json.body.decided_by }} before sending.\n\nAll figures are planning-grade estimates from a deterministic engine; see the Assumptions and limitations section.\n",
+        "options": {
+          "attachments": "report"
+        }
+      },
+      "name": "Send email (only after approval)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1760,
+        200
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "SMTP account"
+        }
+      },
+      "id": "a55a5726-bb37-5a1d-b35b-2c4cb908fd94"
+    },
+    {
+      "parameters": {},
+      "name": "Not approved / timed out - nothing sent",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        440
+      ],
+      "id": "cfc2cc59-77fb-558a-9abe-4fdabd28527f"
+    }
+  ],
+  "connections": {
+    "Email request webhook": {
+      "main": [
+        [
+          {
+            "node": "Create approval request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create approval request": {
+      "main": [
+        [
+          {
+            "node": "Request created?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request created?": {
+      "main": [
+        [
+          {
+            "node": "Respond: awaiting approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond: request rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond: awaiting approval": {
+      "main": [
+        [
+          {
+            "node": "Wait for human decision (max 72h)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for human decision (max 72h)": {
+      "main": [
+        [
+          {
+            "node": "Re-check approval in Auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Re-check approval in Auditor": {
+      "main": [
+        [
+          {
+            "node": "Approved by a second person?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved by a second person?": {
+      "main": [
+        [
+          {
+            "node": "Fetch report summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not approved / timed out - nothing sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch report summary": {
+      "main": [
+        [
+          {
+            "node": "Attach PDF report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach PDF report": {
+      "main": [
+        [
+          {
+            "node": "Send email (only after approval)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "ai-business-transformation-auditor"
+  },
+  "tags": [
+    {
+      "name": "auditor"
+    },
+    {
+      "name": "email"
+    },
+    {
+      "name": "human-in-the-loop"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "name": "Auditor 5/5 - Human approval",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Human approval\nAn n8n form where a reviewer approves or rejects a pending request (`send_roadmap_to_n8n` or `send_email_report`). The decision is recorded by the Auditor API, which enforces segregation of duties (approver must differ from requester) and writes an audit event. If a resume URL is supplied, the waiting email workflow is resumed; it then re-checks the approval itself.\n\nThe same decision can be made in the app's Reports page.",
+        "width": 460,
+        "height": 280
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -40
+      ],
+      "id": "176bebb1-0084-5153-a74d-e112532604ae"
+    },
+    {
+      "parameters": {
+        "formTitle": "Approve AI audit action",
+        "formDescription": "Human-in-the-loop gate for the AI Business Transformation Auditor.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Approval ID",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "approve"
+                  },
+                  {
+                    "option": "reject"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Approver",
+              "placeholder": "Your name or email (must differ from the requester)",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Note"
+            },
+            {
+              "fieldLabel": "Resume URL",
+              "placeholder": "resume_url returned by workflow 4 (optional)"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Approval form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "auditor-approval-form",
+      "id": "e4686f54-9b52-5124-9f15-d8c89806da4d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/approvals/{{ $json['Approval ID'] }}/decision",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ decision: $json['Decision'], decided_by: $json['Approver'], note: $json['Note'] || null }) }}"
+      },
+      "name": "Record decision (Auditor API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "4524a974-fa68-5693-86d6-42e1b72585d6"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Decision recorded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "id": "8262268d-b8af-55ef-9fe6-4b959f116b47"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $('Approval form').item.json['Resume URL'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Resume URL given?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "id": "8d17bd1a-9bd9-52cd-bb1b-546396463be2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Approval form').item.json['Resume URL'] }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ approval_id: $('Approval form').item.json['Approval ID'] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Resume email workflow",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        120
+      ],
+      "id": "0703ab21-13cb-5dc1-8d46-c1b552ff8f19"
+    },
+    {
+      "parameters": {},
+      "name": "Decision stored (no resume needed)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        300
+      ],
+      "id": "f861e150-f563-56e3-970b-dfad3a52e3c2"
+    },
+    {
+      "parameters": {},
+      "name": "Decision refused by API (e.g. same person, already decided)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        720,
+        440
+      ],
+      "id": "300cca54-5aa7-5f7c-87f5-48388be52aea"
+    }
+  ],
+  "connections": {
+    "Approval form": {
+      "main": [
+        [
+          {
+            "node": "Record decision (Auditor API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record decision (Auditor API)": {
+      "main": [
+        [
+          {
+            "node": "Decision recorded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision recorded?": {
+      "main": [
+        [
+          {
+            "node": "Resume URL given?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Decision refused by API (e.g. same person, already decided)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume URL given?": {
+      "main": [
+        [
+          {
+            "node": "Resume email workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Decision stored (no resume needed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "ai-business-transformation-auditor"
+  },
+  "tags": [
+    {
+      "name": "auditor"
+    },
+    {
+      "name": "approval"
+    },
+    {
+      "name": "human-in-the-loop"
+    }
+  ]
+}

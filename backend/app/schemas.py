@@ -149,5 +149,6 @@ class ApprovalDecision(BaseModel):
 
 class DispatchRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    action: str = Field(default="send_roadmap_to_n8n", pattern="^(send_roadmap_to_n8n)$")
+    action: str = Field(default="send_roadmap_to_n8n", pattern="^(send_roadmap_to_n8n|send_email_report)$")
+    recipient: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     requested_by: str = Field(default="demo-user", min_length=2, max_length=120)

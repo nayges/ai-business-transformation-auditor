@@ -1,0 +1,228 @@
+{
+  "name": "Auditor 3/5 - Executive report generation",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Executive report generation\nTarget of the app's `N8N_WEBHOOK_URL`: the app calls it ONLY after a second person approves `send_roadmap_to_n8n` on the Reports page. The workflow checks the payload source, downloads the PDF executive report (`GET /api/analyses/{id}/report.pdf`), and returns links to the PDF and CSV.\n\nReplace the 'Store report' node with Google Drive / S3 / SharePoint as needed.",
+        "width": 420,
+        "height": 260
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "169e4539-ba33-5018-a64f-46e8387a90bd"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "auditor-report",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Approved report webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "auditor-report",
+      "id": "5b4cd94f-10cd-5c1b-8078-210f1f55a1d6"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.body.source }}",
+              "rightValue": "ai-business-transformation-auditor",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.body.analysis_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "From the Auditor?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "id": "07c4938c-19f9-5a35-ace5-2eb9754a3bfe"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/analyses/{{ $json.body.analysis_id }}/report.pdf",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "file",
+              "outputPropertyName": "report"
+            }
+          }
+        }
+      },
+      "name": "Download PDF report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "07af902f-35b9-581e-ba08-9af5b7d55f01"
+    },
+    {
+      "parameters": {},
+      "name": "Store report (configure Drive / S3 / SharePoint)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        200
+      ],
+      "id": "cb4b2a2f-d21f-540b-abd0-ac5680e02f23"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ analysis_id: $('Approved report webhook').item.json.body.analysis_id, company: $('Approved report webhook').item.json.body.company_name, demo_data: $('Approved report webhook').item.json.body.is_demo, pdf: $env.AUDITOR_API_URL + '/api/analyses/' + $('Approved report webhook').item.json.body.analysis_id + '/report.pdf', csv: $env.AUDITOR_API_URL + '/api/analyses/' + $('Approved report webhook').item.json.body.analysis_id + '/report.csv' }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "name": "Respond report links",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        200
+      ],
+      "id": "c7483105-7415-5ae5-87ac-28531b46789d"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'unknown source' }) }}",
+        "options": {
+          "responseCode": 403
+        }
+      },
+      "name": "Reject unknown source",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        420
+      ],
+      "id": "d3207b41-4fd4-5e0f-b7ea-13e5d3455ede"
+    }
+  ],
+  "connections": {
+    "Approved report webhook": {
+      "main": [
+        [
+          {
+            "node": "From the Auditor?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From the Auditor?": {
+      "main": [
+        [
+          {
+            "node": "Download PDF report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject unknown source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PDF report": {
+      "main": [
+        [
+          {
+            "node": "Store report (configure Drive / S3 / SharePoint)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store report (configure Drive / S3 / SharePoint)": {
+      "main": [
+        [
+          {
+            "node": "Respond report links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "ai-business-transformation-auditor"
+  },
+  "tags": [
+    {
+      "name": "auditor"
+    },
+    {
+      "name": "reporting"
+    }
+  ]
+}

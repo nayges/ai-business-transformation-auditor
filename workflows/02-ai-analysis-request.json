@@ -1,0 +1,301 @@
+{
+  "name": "Auditor 2/5 - AI analysis request",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## AI analysis request\nRe-runs analysis for an existing assessment (`POST /api/assessments/{id}/analyze`). If the server has an AI key the engine adds an AI narrative and AI-suggested estimates; those are returned as `pending_review` and are NEVER used in totals until a person approves them in the Automation Opportunities page.\n\nInput: `{ \"assessment_id\": \"...\" }`",
+        "width": 420,
+        "height": 260
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bc704bbf-2a4d-5cb8-885c-c7d23e3739b9"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "auditor-analyze",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Analysis request webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "auditor-analyze",
+      "id": "45200ae3-23cb-5033-b591-b4fb5f5c84d4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $json.body.assessment_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Has assessment_id?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "id": "261ae357-9980-5e3b-8dda-a8fdf428d8b6"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/assessments/{{ $json.body.assessment_id }}/analyze",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Run analysis (Auditor API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "f6638ecc-911b-5fc0-a107-d4a20006cc9a"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.AUDITOR_API_URL }}/api/analyses/{{ $json.body.analysis_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Fetch analysis",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Auditor API key (X-API-Key)"
+        }
+      },
+      "id": "a77c4d22-5f68-5442-9129-8f09b9bcc5ea"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s0",
+              "name": "analysis_id",
+              "value": "={{ $json.body.id }}",
+              "type": "string"
+            },
+            {
+              "id": "s1",
+              "name": "company",
+              "value": "={{ $json.body.company_name }}",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "engine",
+              "value": "={{ $json.body.engine_label }}",
+              "type": "string"
+            },
+            {
+              "id": "s3",
+              "name": "readiness_score",
+              "value": "={{ $json.body.readiness.score }}",
+              "type": "number"
+            },
+            {
+              "id": "s4",
+              "name": "annual_net_benefit_expected",
+              "value": "={{ $json.body.dashboard.kpis.annual_net_benefit }}",
+              "type": "number"
+            },
+            {
+              "id": "s5",
+              "name": "ai_estimates_pending_review",
+              "value": "={{ $json.body.opportunities.filter(o => o.ai_suggested_estimates && o.ai_suggested_estimates.review_status === 'pending_review').length }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Summarise for caller",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        200
+      ],
+      "id": "5acb8de6-39a4-5a83-b315-6af682d85012"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "name": "Respond summary",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        200
+      ],
+      "id": "e293eae9-40ef-5417-b10f-fc36d0f962be"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: 'assessment_id is required' }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "name": "Respond 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        420
+      ],
+      "id": "0e240d2e-cadb-51f5-baf8-b12d94feff46"
+    }
+  ],
+  "connections": {
+    "Analysis request webhook": {
+      "main": [
+        [
+          {
+            "node": "Has assessment_id?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has assessment_id?": {
+      "main": [
+        [
+          {
+            "node": "Run analysis (Auditor API)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run analysis (Auditor API)": {
+      "main": [
+        [
+          {
+            "node": "Fetch analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch analysis": {
+      "main": [
+        [
+          {
+            "node": "Summarise for caller",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise for caller": {
+      "main": [
+        [
+          {
+            "node": "Respond summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "ai-business-transformation-auditor"
+  },
+  "tags": [
+    {
+      "name": "auditor"
+    },
+    {
+      "name": "ai"
+    }
+  ]
+}

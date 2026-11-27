@@ -57,6 +57,7 @@ class ApprovalRequest(Base):
     action: Mapped[str] = mapped_column(String(60))
     status: Mapped[str] = mapped_column(String(20), default="pending")  # pending|approved|rejected|dispatched|failed
     requested_by: Mapped[str] = mapped_column(String(120), default="demo-user")
+    recipient: Mapped[str | None] = mapped_column(String(254), nullable=True)
     decided_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
     outcome: Mapped[dict | None] = mapped_column(JsonType, nullable=True)
