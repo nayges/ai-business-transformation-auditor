@@ -8,7 +8,7 @@ export default function Governance({ data }: { data: Analysis }) {
   const g = data.governance
   return (
     <div className="space-y-6" data-testid="governance">
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Section title="Risk profile" subtitle={`Overall: ${g.overall_level} (average ${g.average_level}/5)`}>
           <ResponsiveContainer width="100%" height={300}>
             <RadarChart data={g.dimensions} outerRadius="62%" margin={{ left: 30, right: 30 }}>
@@ -19,7 +19,7 @@ export default function Governance({ data }: { data: Analysis }) {
             </RadarChart>
           </ResponsiveContainer>
         </Section>
-        <div className="lg:col-span-2">
+        <div>
           <Section title="Required controls" subtitle="Built into this application">
             <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">{g.required_controls.map((c) => <li key={c}>{c}</li>)}</ul>
             <p className="mt-4 text-xs text-slate-500">This assessment is a structured starting point, not legal or compliance advice.</p>
